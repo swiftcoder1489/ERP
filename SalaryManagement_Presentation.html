@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Employee Salary & Advance Management System — Client Presentation</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Inter',sans-serif;background:#EAECF2;color:#1A1A2E;}
+.slide{width:1280px;min-height:720px;margin:24px auto;background:#fff;border-radius:16px;
+  box-shadow:0 8px 40px rgba(0,0,0,0.13);overflow:hidden;position:relative;page-break-after:always;}
+:root{
+  --blue:#0056B3;--blue-dark:#003d80;--blue-mid:#2E7DD1;--blue-light:#E8F1FC;--blue-xlight:#F0F6FF;
+  --accent:#00AEEF;--gray:#F5F6FA;--gray2:#E9ECF2;--gray3:#C8CDD8;
+  --text:#1A1A2E;--text2:#4A5568;--text3:#8A94A6;--white:#fff;
+  --green:#16A34A;--green-bg:#DCFCE7;--green-border:#BBF7D0;
+  --orange:#D97706;--orange-bg:#FEF3C7;--orange-border:#FDE68A;
+  --red:#DC2626;--red-bg:#FEE2E2;--red-border:#FECACA;
+  --purple:#7C3AED;--purple-bg:#EDE9FE;--purple-border:#DDD6FE;
+  --teal:#0891B2;--teal-bg:#ECFEFF;
+}
+</style>
+<style>
+/* ── SLIDE HEADER ── */
+.slide-header{display:flex;align-items:center;justify-content:space-between;
+  padding:13px 40px;background:var(--blue);color:#fff;}
+.slide-header .brand{font-size:12px;font-weight:600;letter-spacing:.4px;opacity:.9;}
+.slide-header .pg{font-size:12px;opacity:.65;font-weight:500;}
+
+/* ── COVER ── */
+.cover{background:linear-gradient(135deg,#002d5c 0%,#0056B3 45%,#00AEEF 100%);
+  min-height:720px;display:flex;flex-direction:column;justify-content:center;
+  align-items:center;text-align:center;padding:60px 80px;position:relative;overflow:hidden;}
+.cover::before{content:'';position:absolute;top:-100px;right:-120px;width:500px;height:500px;
+  border-radius:50%;background:rgba(255,255,255,.04);}
+.cover::after{content:'';position:absolute;bottom:-90px;left:-90px;width:360px;height:360px;
+  border-radius:50%;background:rgba(255,255,255,.04);}
+.cover .badge{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.28);
+  color:#fff;padding:6px 22px;border-radius:50px;font-size:12px;font-weight:600;
+  letter-spacing:1.2px;text-transform:uppercase;margin-bottom:32px;display:inline-block;}
+.cover h1{font-size:48px;font-weight:800;color:#fff;line-height:1.1;margin-bottom:16px;}
+.cover h1 span{color:#7DD3FC;}
+.cover .subtitle{font-size:17px;color:rgba(255,255,255,.8);font-weight:400;
+  margin-bottom:48px;max-width:640px;line-height:1.65;}
+.cover .tags{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:52px;}
+.cover .tag{background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.2);
+  color:#fff;padding:8px 20px;border-radius:8px;font-size:13px;font-weight:500;
+  display:flex;align-items:center;gap:8px;}
+.cover .tag .dot{width:7px;height:7px;border-radius:50%;background:#7DD3FC;}
+.cover .prepared{background:rgba(255,255,255,.08);border-top:1px solid rgba(255,255,255,.15);
+  padding:22px 48px;border-radius:12px;color:rgba(255,255,255,.82);font-size:14px;}
+.cover .prepared strong{color:#fff;display:block;font-size:15px;margin-bottom:4px;}
+
+/* ── LAYOUT ── */
+.content-slide{min-height:720px;display:flex;flex-direction:column;}
+.slide-body{flex:1;padding:40px 52px;}
+.section-label{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+  color:var(--blue);margin-bottom:9px;}
+.slide-title{font-size:30px;font-weight:800;color:var(--text);margin-bottom:8px;line-height:1.15;}
+.slide-desc{font-size:14px;color:var(--text2);margin-bottom:32px;max-width:760px;line-height:1.65;}
+.divider{width:52px;height:4px;background:var(--blue);border-radius:2px;margin-bottom:28px;}
+
+/* ── CARDS ── */
+.cards-grid{display:grid;gap:18px;}
+.cards-2{grid-template-columns:repeat(2,1fr);}
+.cards-3{grid-template-columns:repeat(3,1fr);}
+.cards-4{grid-template-columns:repeat(4,1fr);}
+.cards-5{grid-template-columns:repeat(5,1fr);}
+.card{background:var(--gray);border:1px solid var(--gray2);border-radius:12px;padding:22px;}
+.card.white{background:#fff;border-color:var(--gray2);box-shadow:0 2px 12px rgba(0,0,0,.06);}
+.card-icon{width:42px;height:42px;border-radius:10px;background:var(--blue-light);
+  display:flex;align-items:center;justify-content:center;margin-bottom:14px;font-size:19px;}
+.card h3{font-size:15px;font-weight:700;color:var(--text);margin-bottom:7px;}
+.card p{font-size:12.5px;color:var(--text2);line-height:1.6;}
+</style>
+<style>
+/* ── DESKTOP WINDOW ── */
+.desktop-window{background:var(--gray);border:1px solid var(--gray2);border-radius:12px;
+  overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,.1);}
+.win-titlebar{background:#1E2D3D;padding:10px 16px;display:flex;align-items:center;gap:8px;}
+.win-btn{width:12px;height:12px;border-radius:50%;}
+.win-btn.r{background:#FF5F57;}.win-btn.y{background:#FEBC2E;}.win-btn.g{background:#28C840;}
+.win-titlebar span{color:rgba(255,255,255,.7);font-size:12px;margin-left:10px;font-weight:500;}
+.win-body{display:flex;min-height:360px;}
+.win-sidebar{width:196px;background:#162030;padding:14px 0;flex-shrink:0;}
+.logo-area{padding:10px 18px 18px;border-bottom:1px solid rgba(255,255,255,.07);margin-bottom:6px;}
+.logo-area .app-name{font-size:12px;font-weight:700;color:#fff;line-height:1.3;}
+.logo-area .app-sub{font-size:10px;color:rgba(255,255,255,.35);margin-top:2px;}
+.nav-item{padding:8px 18px;font-size:12px;color:rgba(255,255,255,.55);cursor:pointer;
+  display:flex;align-items:center;gap:9px;border-left:3px solid transparent;}
+.nav-item.active{color:#fff;background:rgba(0,86,179,.45);border-left-color:var(--blue);}
+.win-main{flex:1;display:flex;flex-direction:column;min-width:0;}
+.win-toolbar{background:#fff;border-bottom:1px solid var(--gray2);padding:8px 18px;
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.tb-btn{background:var(--blue);color:#fff;padding:5px 13px;border-radius:6px;
+  font-size:11px;font-weight:600;cursor:pointer;white-space:nowrap;}
+.tb-btn.ghost{background:transparent;border:1px solid var(--gray3);color:var(--text2);}
+.tb-btn.danger{background:var(--red-bg);border:1px solid var(--red-border);color:var(--red);}
+.tb-btn.success{background:var(--green-bg);border:1px solid var(--green-border);color:var(--green);}
+.win-content{flex:1;padding:16px;background:var(--gray);}
+
+/* ── STAT CARDS ── */
+.stat-row{display:grid;gap:10px;margin-bottom:14px;}
+.stat-row-5{grid-template-columns:repeat(5,1fr);}
+.stat-row-4{grid-template-columns:repeat(4,1fr);}
+.stat-card{background:#fff;border-radius:8px;padding:13px 15px;border:1px solid var(--gray2);}
+.stat-card .s-lbl{font-size:9.5px;color:var(--text3);font-weight:600;text-transform:uppercase;letter-spacing:.5px;}
+.stat-card .s-val{font-size:19px;font-weight:800;color:var(--text);margin:3px 0;}
+.stat-card .s-sub{font-size:9.5px;color:var(--green);font-weight:500;}
+
+/* ── TABLE ── */
+.data-table{width:100%;border-collapse:collapse;font-size:11.5px;}
+.data-table th{background:#F8FAFC;color:var(--text2);font-weight:600;padding:8px 11px;
+  text-align:left;border-bottom:2px solid var(--gray2);white-space:nowrap;}
+.data-table td{padding:7px 11px;border-bottom:1px solid var(--gray2);color:var(--text);vertical-align:middle;}
+.data-table tr:last-child td{border-bottom:none;}
+.data-table tbody tr:hover td{background:#F8FAFC;}
+.pill{padding:2px 9px;border-radius:50px;font-size:10px;font-weight:600;display:inline-block;}
+.pill.green{background:var(--green-bg);color:var(--green);}
+.pill.orange{background:var(--orange-bg);color:var(--orange);}
+.pill.red{background:var(--red-bg);color:var(--red);}
+.pill.blue{background:var(--blue-light);color:var(--blue);}
+.pill.purple{background:var(--purple-bg);color:var(--purple);}
+
+/* ── FORM FIELDS ── */
+.form-grid{display:grid;gap:12px;}
+.form-2{grid-template-columns:1fr 1fr;}
+.form-3{grid-template-columns:1fr 1fr 1fr;}
+.form-group .fg-label{font-size:10px;font-weight:600;color:var(--text3);
+  text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;}
+.form-group input,.form-group select,.form-group textarea{
+  border:1px solid var(--gray2);border-radius:6px;padding:7px 10px;
+  font-size:12px;width:100%;font-family:'Inter',sans-serif;color:var(--text);background:#fff;}
+.form-group textarea{resize:none;height:56px;}
+.net-salary-box{background:var(--blue);border-radius:8px;padding:12px 16px;margin-top:4px;}
+.net-salary-box .ns-label{font-size:10px;color:rgba(255,255,255,.7);font-weight:600;text-transform:uppercase;}
+.net-salary-box .ns-val{font-size:22px;font-weight:800;color:#fff;}
+
+/* ── CHART ── */
+.chart-wrap{background:#fff;border:1px solid var(--gray2);border-radius:8px;padding:13px;}
+.chart-title{font-size:11px;font-weight:600;color:var(--text2);margin-bottom:10px;}
+.bars{display:flex;align-items:flex-end;gap:8px;height:72px;}
+.bar-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;}
+.bar-fill{width:100%;border-radius:4px 4px 0 0;background:var(--blue);min-height:6px;}
+.bar-lbl{font-size:8.5px;color:var(--text3);}
+
+/* ── LEDGER ── */
+.ledger-header{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px;}
+.ledger-stat{background:#fff;border-radius:8px;padding:11px 14px;border:1px solid var(--gray2);}
+.ledger-stat .ls-label{font-size:9.5px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;color:var(--text3);margin-bottom:3px;}
+.ledger-stat .ls-val{font-size:17px;font-weight:800;}
+
+/* ── TECH CARD ── */
+.tech-card{background:#fff;border:1px solid var(--gray2);border-radius:12px;padding:18px 20px;
+  display:flex;align-items:center;gap:14px;box-shadow:0 2px 10px rgba(0,0,0,.05);}
+.tech-icon{width:48px;height:48px;border-radius:11px;background:var(--blue-light);
+  display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;}
+.tech-label{font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--text3);margin-bottom:3px;}
+.tech-val{font-size:15px;font-weight:700;color:var(--text);}
+.tech-sub{font-size:11px;color:var(--text3);margin-top:2px;}
+
+/* ── THANK YOU ── */
+.thankyou{background:linear-gradient(135deg,#002d5c 0%,#0056B3 50%,#00AEEF 100%);
+  min-height:720px;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;text-align:center;padding:60px;position:relative;overflow:hidden;}
+.thankyou::before{content:'';position:absolute;top:-100px;left:-100px;width:420px;height:420px;
+  border-radius:50%;background:rgba(255,255,255,.04);}
+.thankyou::after{content:'';position:absolute;bottom:-80px;right:-80px;width:340px;height:340px;
+  border-radius:50%;background:rgba(255,255,255,.04);}
+.contact-card{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);
+  border-radius:12px;padding:18px 30px;color:#fff;}
+.cc-label{font-size:10px;opacity:.6;margin-bottom:5px;text-transform:uppercase;letter-spacing:1px;}
+.cc-val{font-size:14px;font-weight:600;}
+
+@media print{
+  body{background:#fff;}
+  .slide{margin:0;border-radius:0;box-shadow:none;page-break-after:always;width:100%;}
+  @page{size:A4 landscape;margin:0;}
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════ PAGE 1 — COVER -->
+<div class="slide">
+  <div class="cover">
+    <div class="badge">💼 Business Software Proposal</div>
+    <h1>Employee Salary &amp;<br><span>Advance Management</span><br>System</h1>
+    <p class="subtitle">A modern offline desktop application to manage employee salaries,<br>advances, deposits, and complete financial ledgers — all in one place.</p>
+    <div class="tags">
+      <div class="tag"><span class="dot"></span>Windows Desktop Application</div>
+      <div class="tag"><span class="dot"></span>SQLite Offline Database</div>
+      <div class="tag"><span class="dot"></span>No Internet Required</div>
+      <div class="tag"><span class="dot"></span>Advance (Udhar) Tracking</div>
+      <div class="tag"><span class="dot"></span>Professional Reports</div>
+    </div>
+    <div class="prepared">
+      <strong>Prepared Exclusively For Our Valued Client</strong>
+      Proposal Document · Version 1.0 · July 2026
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════ PAGE 2 — OVERVIEW -->
+<div class="slide content-slide">
+  <div class="slide-header"><span class="brand">Employee Salary &amp; Advance Management System</span><span class="pg">02 / 12</span></div>
+  <div class="slide-body">
+    <div class="section-label">Introduction</div>
+    <div class="slide-title">Project Overview</div>
+    <div class="divider"></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;">
+      <div>
+        <div style="background:var(--gray);border-radius:12px;padding:22px;margin-bottom:16px;">
+          <div style="font-size:14px;font-weight:700;color:var(--text);margin-bottom:14px;">❌ Business Problems Solved</div>
+          <div style="display:flex;gap:10px;margin-bottom:10px;"><div style="width:8px;height:8px;border-radius:50%;background:var(--red);margin-top:5px;flex-shrink:0;"></div><p style="font-size:13px;color:var(--text2);line-height:1.55;">No central system to track employee salary payments and outstanding dues.</p></div>
+          <div style="display:flex;gap:10px;margin-bottom:10px;"><div style="width:8px;height:8px;border-radius:50%;background:var(--red);margin-top:5px;flex-shrink:0;"></div><p style="font-size:13px;color:var(--text2);line-height:1.55;">Salary advances (Udhar) given to employees are hard to track manually.</p></div>
+          <div style="display:flex;gap:10px;margin-bottom:10px;"><div style="width:8px;height:8px;border-radius:50%;background:var(--red);margin-top:5px;flex-shrink:0;"></div><p style="font-size:13px;color:var(--text2);line-height:1.55;">Businesses cannot generate salary slips or financial reports quickly.</p></div>
+          <div style="display:flex;gap:10px;"><div style="width:8px;height:8px;border-radius:50%;background:var(--red);margin-top:5px;flex-shrink:0;"></div><p style="font-size:13px;color:var(--text2);line-height:1.55;">Employee deposit and balance calculations done on paper lead to errors.</p></div>
+        </div>
+        <div style="background:#F0FDF4;border:1px solid var(--green-border);border-radius:12px;padding:22px;">
+          <div style="font-size:14px;font-weight:700;color:var(--text);margin-bottom:14px;">✅ Our Solution</div>
+          <div style="display:flex;gap:10px;margin-bottom:10px;"><div style="width:8px;height:8px;border-radius:50%;background:var(--green);margin-top:5px;flex-shrink:0;"></div><p style="font-size:13px;color:var(--text2);line-height:1.55;">Complete employee financial management in a single desktop application.</p></div>
+          <div style="display:flex;gap:10px;margin-bottom:10px;"><div style="width:8px;height:8px;border-radius:50%;background:var(--green);margin-top:5px;flex-shrink:0;"></div><p style="font-size:13px;color:var(--text2);line-height:1.55;">Advance (Udhar) tracking with balance, repayment history &amp; receipts.</p></div>
+          <div style="display:flex;gap:10px;"><div style="width:8px;height:8px;border-radius:50%;background:var(--green);margin-top:5px;flex-shrink:0;"></div><p style="font-size:13px;color:var(--text2);line-height:1.55;">One-click salary slips, ledger reports &amp; monthly summaries in PDF/Excel.</p></div>
+        </div>
+      </div>
+      <div>
+        <div class="cards-grid cards-2" style="margin-bottom:16px;">
+          <div class="card white"><div class="card-icon" style="background:#EFF6FF;font-size:20px;">🏭</div><h3>Target Users</h3><p>Factories, Workshops, Retail Stores, Offices, Warehouses, Small Businesses</p></div>
+          <div class="card white"><div class="card-icon" style="background:var(--green-bg);font-size:20px;">📶</div><h3>Offline First</h3><p>Works without internet — data stored securely on your local machine at all times.</p></div>
+          <div class="card white"><div class="card-icon" style="background:var(--orange-bg);font-size:20px;">💰</div><h3>Advance Tracking</h3><p>Record Udhar, track outstanding balance &amp; manage repayments per employee.</p></div>
+          <div class="card white"><div class="card-icon" style="background:var(--purple-bg);font-size:20px;">📊</div><h3>Smart Reports</h3><p>Salary slips, ledger statements &amp; monthly summaries exportable to PDF &amp; Excel.</p></div>
+        </div>
+        <div style="background:linear-gradient(90deg,var(--blue),var(--accent));border-radius:10px;padding:16px 20px;">
+          <div style="color:#fff;font-size:13px;font-weight:700;margin-bottom:10px;">Simple Workflow</div>
+          <div style="display:flex;gap:0;">
+            <div style="flex:1;background:rgba(255,255,255,.12);border-radius:6px 0 0 6px;padding:10px;text-align:center;color:#fff;font-size:11px;font-weight:700;">👤<br>Add Employee</div>
+            <div style="flex:1;background:rgba(255,255,255,.08);padding:10px;text-align:center;color:#fff;font-size:11px;font-weight:700;border-left:1px solid rgba(255,255,255,.15);">💵<br>Pay Salary</div>
+            <div style="flex:1;background:rgba(255,255,255,.12);padding:10px;text-align:center;color:#fff;font-size:11px;font-weight:700;border-left:1px solid rgba(255,255,255,.15);">📋<br>Advance</div>
+            <div style="flex:1;background:rgba(255,255,255,.08);padding:10px;text-align:center;color:#fff;font-size:11px;font-weight:700;border-left:1px solid rgba(255,255,255,.15);">💳<br>Deposit</div>
+            <div style="flex:1;background:rgba(255,255,255,.12);border-radius:0 6px 6px 0;padding:10px;text-align:center;color:#fff;font-size:11px;font-weight:700;border-left:1px solid rgba(255,255,255,.15);">📈<br>Reports</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════ PAGE 3 — FEATURES -->
+<div class="slide content-slide">
+  <div class="slide-header"><span class="brand">Employee Salary &amp; Advance Management System</span><span class="pg">03 / 12</span></div>
+  <div class="slide-body">
+    <div class="section-label">Core Modules</div>
+    <div class="slide-title">Application Features</div>
+    <div class="divider"></div>
+    <div class="cards-grid cards-3" style="margin-bottom:18px;">
+      <div class="card white" style="border-top:3px solid var(--blue);">
+        <div class="card-icon" style="background:#EFF6FF;font-size:20px;">👤</div>
+        <h3>Employee Management</h3>
+        <p>Add, edit, and manage employee profiles with designation, salary, contact info, and status tracking.</p>
+      </div>
+      <div class="card white" style="border-top:3px solid var(--green);">
+        <div class="card-icon" style="background:var(--green-bg);font-size:20px;">💵</div>
+        <h3>Salary Management</h3>
+        <p>Process monthly salary payments with bonus, deductions, net salary calculation, and printable salary slips.</p>
+      </div>
+      <div class="card white" style="border-top:3px solid var(--orange);">
+        <div class="card-icon" style="background:var(--orange-bg);font-size:20px;">📋</div>
+        <h3>Advance (Udhar)</h3>
+        <p>Record salary advances given to employees, track outstanding balance, and manage repayment history.</p>
+      </div>
+    </div>
+    <div class="cards-grid cards-3" style="margin-bottom:18px;">
+      <div class="card white" style="border-top:3px solid var(--purple);">
+        <div class="card-icon" style="background:var(--purple-bg);font-size:20px;">💳</div>
+        <h3>Employee Deposits</h3>
+        <p>Record employee repayments and deposits against outstanding advances, with printable receipts.</p>
+      </div>
+      <div class="card white" style="border-top:3px solid var(--teal);">
+        <div class="card-icon" style="background:var(--teal-bg);font-size:20px;">📒</div>
+        <h3>Employee Ledger</h3>
+        <p>A complete financial statement per employee showing salary, advances, deposits, and current balance.</p>
+      </div>
+      <div class="card white" style="border-top:3px solid #7C3AED;">
+        <div class="card-icon" style="background:#EDE9FE;font-size:20px;">📈</div>
+        <h3>Reports</h3>
+        <p>Salary, advance, deposit and profit reports with date filters — export to PDF or Excel instantly.</p>
+      </div>
+    </div>
+    <div class="cards-grid cards-3">
+      <div class="card white" style="border-top:3px solid var(--red);">
+        <div class="card-icon" style="background:var(--red-bg);font-size:20px;">💾</div>
+        <h3>Offline Database</h3>
+        <p>SQLite embedded database — no setup, no monthly costs, all data stored safely on your machine.</p>
+      </div>
+      <div class="card white" style="border-top:3px solid var(--accent);">
+        <div class="card-icon" style="background:#E0F2FE;font-size:20px;">⚡</div>
+        <h3>Fast Performance</h3>
+        <p>Lightweight application with instant startup. Handles hundreds of employees without any slowdown.</p>
+      </div>
+      <div class="card white" style="border-top:3px solid var(--blue-mid);">
+        <div class="card-icon" style="background:var(--blue-light);font-size:20px;">🖱️</div>
+        <h3>Easy to Use</h3>
+        <p>Familiar Windows interface with simple navigation — any staff member can operate it with no training.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════ PAGE 4 — DASHBOARD -->
+<div class="slide content-slide">
+  <div class="slide-header"><span class="brand">Employee Salary &amp; Advance Management System</span><span class="pg">04 / 12</span></div>
+  <div class="slide-body">
+    <div class="section-label">UI Mockup</div>
+    <div class="slide-title">Dashboard Screen</div>
+    <div class="divider"></div>
+    <div class="desktop-window">
+      <div class="win-titlebar">
+        <span class="win-btn r"></span><span class="win-btn y"></span><span class="win-btn g"></span>
+        <span>Employee Salary &amp; Advance Management System — Dashboard</span>
+      </div>
+      <div class="win-body">
+        <div class="win-sidebar">
+          <div class="logo-area"><div class="app-name">Salary Manager Pro</div><div class="app-sub">v1.0 Professional</div></div>
+          <div class="nav-item active"><span>📊</span>&nbsp; Dashboard</div>
+          <div class="nav-item"><span>👥</span>&nbsp; Employees</div>
+          <div class="nav-item"><span>💵</span>&nbsp; Salary</div>
+          <div class="nav-item"><span>📋</span>&nbsp; Advances</div>
+          <div class="nav-item"><span>💳</span>&nbsp; Deposits</div>
+          <div class="nav-item"><span>📒</span>&nbsp; Ledger</div>
+          <div class="nav-item"><span>📈</span>&nbsp; Reports</div>
+          <div class="nav-item"><span>⚙️</span>&nbsp; Settings</div>
+        </div>
+        <div class="win-main">
+          <div class="win-toolbar">
+            <span style="font-size:13px;font-weight:700;color:var(--text);">Dashboard Overview</span>
+            <span style="margin-left:auto;font-size:11px;color:var(--text3);">July 2026</span>
+            <div class="tb-btn" style="margin-left:10px;">🔄 Refresh</div>
+          </div>
+          <div class="win-content">
+            <div class="stat-row stat-row-5">
+              <div class="stat-card"><div class="s-lbl">Total Employees</div><div class="s-val" style="color:var(--blue);">48</div><div class="s-sub">👤 Active: 45</div></div>
+              <div class="stat-card"><div class="s-lbl">Monthly Salaries</div><div class="s-val" style="color:var(--green);">Rs. 312,000</div><div class="s-sub">↑ July 2026</div></div>
+              <div class="stat-card"><div class="s-lbl">Total Advances</div><div class="s-val" style="color:var(--orange);">Rs. 84,500</div><div class="s-sub">📋 22 Active</div></div>
+              <div class="stat-card"><div class="s-lbl">Total Deposits</div><div class="s-val" style="color:var(--purple);">Rs. 41,200</div><div class="s-sub">💳 This Month</div></div>
+              <div class="stat-card"><div class="s-lbl">Outstanding Balance</div><div class="s-val" style="color:var(--red);">Rs. 43,300</div><div class="s-sub" style="color:var(--red);">⚠ Pending</div></div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+              <div class="chart-wrap">
+                <div class="chart-title">📊 Monthly Salary Disbursement (Rs.)</div>
+                <div class="bars">
+                  <div class="bar-item"><div class="bar-fill" style="height:55%;background:var(--blue-mid);"></div></div>
+                  <div class="bar-item"><div class="bar-fill" style="height:70%;"></div></div>
+                  <div class="bar-item"><div class="bar-fill" style="height:62%;background:var(--blue-mid);"></div></div>
+                  <div class="bar-item"><div class="bar-fill" style="height:80%;"></div></div>
+                  <div class="bar-item"><div class="bar-fill" style="height:72%;background:var(--blue-mid);"></div></div>
+                  <div class="bar-item"><div class="bar-fill" style="height:88%;"></div></div>
+                  <div class="bar-item"><div class="bar-fill" style="height:95%;background:var(--accent);"></div></div>
+                </div>
+                <div style="display:flex;gap:8px;margin-top:5px;">
+                  <span style="flex:1;text-align:center;font-size:8.5px;color:var(--text3);">Jan</span>
+                  <span style="flex:1;text-align:center;font-size:8.5px;color:var(--text3);">Feb</span>
+                  <span style="flex:1;text-align:center;font-size:8.5px;color:var(--text3);">Mar</span>
+                  <span style="flex:1;text-align:center;font-size:8.5px;color:var(--text3);">Apr</span>
+                  <span style="flex:1;text-align:center;font-size:8.5px;color:var(--text3);">May</span>
+                  <span style="flex:1;text-align:center;font-size:8.5px;color:var(--text3);">Jun</span>
+                  <span style="flex:1;text-align:center;font-size:8.5px;color:var(--text3);">Jul</span>
+                </div>
+              </div>
+              <div style="background:#fff;border:1px solid var(--gray2);border-radius:8px;padding:12px;">
+                <div class="chart-title">🕒 Recent Transactions</div>
+                <table class="data-table" style="font-size:10.5px;">
+                  <thead><tr><th>Employee</th><th>Type</th><th>Amount</th><th>Date</th></tr></thead>
+                  <tbody>
+                    <tr><td>Ahmed Raza</td><td><span class="pill green">Salary</span></td><td style="font-weight:700;color:var(--green);">Rs. 18,000</td><td>03 Jul</td></tr>
+                    <tr><td>Mazhar Iqbal</td><td><span class="pill orange">Advance</span></td><td style="font-weight:700;color:var(--orange);">Rs. 5,000</td><td>03 Jul</td></tr>
+                    <tr><td>Sara Khan</td><td><span class="pill purple">Deposit</span></td><td style="font-weight:700;color:var(--purple);">Rs. 2,500</td><td>02 Jul</td></tr>
+                    <tr><td>Usman Ali</td><td><span class="pill green">Salary</span></td><td style="font-weight:700;color:var(--green);">Rs. 22,000</td><td>02 Jul</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════ PAGE 5 — EMPLOYEE MANAGEMENT -->
+<div class="slide content-slide">
+  <div class="slide-header"><span class="brand">Employee Salary &amp; Advance Management System</span><span class="pg">05 / 12</span></div>
+  <div class="slide-body">
+    <div class="section-label">UI Mockup</div>
+    <div class="slide-title">Employee Management Screen</div>
+    <div class="divider"></div>
+    <div class="desktop-window">
+      <div class="win-titlebar">
+        <span class="win-btn r"></span><span class="win-btn y"></span><span class="win-btn g"></span>
+        <span>Employee Salary &amp; Advance Management System — Employees</span>
+      </div>
+      <div class="win-body">
+        <div class="win-sidebar">
+          <div class="logo-area"><div class="app-name">Salary Manager Pro</div><div class="app-sub">v1.0 Professional</div></div>
+          <div class="nav-item"><span>📊</span>&nbsp; Dashboard</div>
+          <div class="nav-item active"><span>👥</span>&nbsp; Employees</div>
+          <div class="nav-item"><span>💵</span>&nbsp; Salary</div>
+          <div class="nav-item"><span>📋</span>&nbsp; Advances</div>
+          <div class="nav-item"><span>💳</span>&nbsp; Deposits</div>
+          <div class="nav-item"><span>📒</span>&nbsp; Ledger</div>
+          <div class="nav-item"><span>📈</span>&nbsp; Reports</div>
+          <div class="nav-item"><span>⚙️</span>&nbsp; Settings</div>
+        </div>
+        <div class="win-main">
+          <div class="win-toolbar">
+            <span style="font-size:13px;font-weight:700;color:var(--text);">👥 Employee List</span>
+            <div style="margin-left:auto;display:flex;gap:8px;align-items:center;">
+              <input style="border:1px solid var(--gray2);border-radius:6px;padding:5px 11px;font-size:11px;width:190px;" placeholder="🔍 Search employees...">
+              <div class="tb-btn">+ Add Employee</div>
+              <div class="tb-btn ghost">✏️ Edit</div>
+              <div class="tb-btn danger">🗑 Delete</div>
+              <div class="tb-btn ghost">📤 Export</div>
+            </div>
+          </div>
+          <div class="win-content" style="padding:14px;">
+            <div style="display:flex;gap:10px;margin-bottom:12px;">
+              <div class="stat-card" style="min-width:100px;background:#fff;border:1px solid var(--gray2);border-radius:8px;padding:10px 16px;text-align:center;"><div style="font-size:17px;font-weight:800;color:var(--blue);">48</div><div style="font-size:9.5px;color:var(--text3);">Total</div></div>
+              <div class="stat-card" style="min-width:100px;background:#fff;border:1px solid var(--gray2);border-radius:8px;padding:10px 16px;text-align:center;"><div style="font-size:17px;font-weight:800;color:var(--green);">45</div><div style="font-size:9.5px;color:var(--text3);">Active</div></div>
+              <div class="stat-card" style="min-width:100px;background:#fff;border:1px solid var(--gray2);border-radius:8px;padding:10px 16px;text-align:center;"><div style="font-size:17px;font-weight:800;color:var(--red);">3</div><div style="font-size:9.5px;color:var(--text3);">Inactive</div></div>
+              <div class="stat-card" style="min-width:130px;background:#fff;border:1px solid var(--gray2);border-radius:8px;padding:10px 16px;text-align:center;"><div style="font-size:17px;font-weight:800;color:var(--orange);">Rs. 312,000</div><div style="font-size:9.5px;color:var(--text3);">Monthly Payroll</div></div>
+            </div>
+            <div style="background:#fff;border-radius:8px;border:1px solid var(--gray2);">
+              <table class="data-table">
+                <thead><tr><th>Emp ID</th><th>Employee Name</th><th>Phone</th><th>Designation</th><th>Monthly Salary</th><th>Advance Balance</th><th>Status</th><th>Actions</th></tr></thead>
+                <tbody>
+                  <tr>
+                    <td><span style="font-family:monospace;background:var(--gray);padding:2px 6px;border-radius:4px;font-size:10px;">EMP-001</span></td>
+                    <td><strong>Ahmed Raza</strong></td><td>0300-1234567</td><td>Production Manager</td>
+                    <td style="font-weight:700;color:var(--green);">Rs. 18,000</td>
+                    <td style="font-weight:700;color:var(--orange);">Rs. 5,000</td>
+                    <td><span class="pill green">Active</span></td>
+                    <td><span style="cursor:pointer;color:var(--blue);font-size:11px;margin-right:8px;">✏️ Edit</span><span style="cursor:pointer;color:var(--purple);font-size:11px;margin-right:8px;">📒 Ledger</span></td>
+                  </tr>
+                  <tr>
+                    <td><span style="font-family:monospace;background:var(--gray);padding:2px 6px;border-radius:4px;font-size:10px;">EMP-002</span></td>
+                    <td><strong>Mazhar Iqbal</strong></td><td>0301-9876543</td><td>Machine Operator</td>
+                    <td style="font-weight:700;color:var(--green);">Rs. 14,000</td>
+                    <td style="font-weight:700;color:var(--orange);">Rs. 12,500</td>
+                    <td><span class="pill green">Active</span></td>
+                    <td><span style="cursor:pointer;color:var(--blue);font-size:11px;margin-right:8px;">✏️ Edit</span><span style="cursor:pointer;color:var(--purple);font-size:11px;margin-right:8px;">📒 Ledger</span></td>
+                  </tr>
+                  <tr>
+                    <td><span style="font-family:monospace;background:var(--gray);padding:2px 6px;border-radius:4px;font-size:10px;">EMP-003</span></td>
+                    <td><strong>Sara Khan</strong></td><td>0312-5554433</td><td>Accounts Clerk</td>
+                    <td style="font-weight:700;color:var(--green);">Rs. 22,000</td>
+                    <td style="font-weight:700;color:var(--green);">Rs. 0</td>
+                    <td><span class="pill green">Active</span></td>
+                    <td><span style="cursor:pointer;color:var(--blue);font-size:11px;margin-right:8px;">✏️ Edit</span><span style="cursor:pointer;color:var(--purple);font-size:11px;margin-right:8px;">📒 Ledger</span></td>
+                  </tr>
+                  <tr>
+                    <td><span style="font-family:monospace;background:var(--gray);padding:2px 6px;border-radius:4px;font-size:10px;">EMP-004</span></td>
+                    <td><strong>Usman Ali</strong></td><td>0333-7788990</td><td>Supervisor</td>
+                    <td style="font-weight:700;color:var(--green);">Rs. 28,000</td>
+                    <td style="font-weight:700;color:var(--orange);">Rs. 8,000</td>
+                    <td><span class="pill orange">On Leave</span></td>
+                    <td><span style="cursor:pointer;color:var(--blue);font-size:11px;margin-right:8px;">✏️ Edit</span><span style="cursor:pointer;color:var(--purple);font-size:11px;margin-right:8px;">📒 Ledger</span></td>
+                  </tr>
+                  <tr>
+                    <td><span style="font-family:monospace;background:var(--gray);padding:2px 6px;border-radius:4px;font-size:10px;">EMP-005</span></td>
+                    <td><strong>Fatima Noor</strong></td><td>0345-1122334</td><td>Packing Staff</td>
+                    <td style="font-weight:700;color:var(--green);">Rs. 10,000</td>
+                    <td style="font-weight:700;color:var(--red);">Rs. 15,000</td>
+                    <td><span class="pill red">Inactive</span></td>
+                    <td><span style="cursor:pointer;color:var(--blue);font-size:11px;margin-right:8px;">✏️ Edit</span><span style="cursor:pointer;color:var(--purple);font-size:11px;margin-right:8px;">📒 Ledger</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════ PAGE 6 — SALARY MANAGEMENT -->
+<div class="slide content-slide">
+  <div class="slide-header"><span class="brand">Employee Salary &amp; Advance Management System</span><span class="pg">06 / 12</span></div>
+  <div class="slide-body">
+    <div class="section-label">UI Mockup</div>
+    <div class="slide-title">Salary Management Screen</div>
+    <div class="divider"></div>
+    <div class="desktop-window">
+      <div class="win-titlebar">
+        <span class="win-btn r"></span><span class="win-btn y"></span><span class="win-btn g"></span>
+        <span>Employee Salary &amp; Advance Management System — Salary</span>
+      </div>
+      <div class="win-body">
+        <div class="win-sidebar">
+          <div class="logo-area"><div class="app-name">Salary Manager Pro</div><div class="app-sub">v1.0 Professional</div></div>
+          <div class="nav-item"><span>📊</span>&nbsp; Dashboard</div>
+          <div class="nav-item"><span>👥</span>&nbsp; Employees</div>
+          <div class="nav-item active"><span>💵</span>&nbsp; Salary</div>
+          <div class="nav-item"><span>📋</span>&nbsp; Advances</div>
+          <div class="nav-item"><span>💳</span>&nbsp; Deposits</div>
+          <div class="nav-item"><span>📒</span>&nbsp; Ledger</div>
+          <div class="nav-item"><span>📈</span>&nbsp; Reports</div>
+          <div class="nav-item"><span>⚙️</span>&nbsp; Settings</div>
+        </div>
+        <div class="win-main">
+          <div class="win-toolbar">
+            <span style="font-size:13px;font-weight:700;color:var(--text);">💵 Salary Payment</span>
+            <div style="margin-left:auto;display:flex;gap:8px;">
+              <div class="tb-btn">+ New Payment</div>
+              <div class="tb-btn ghost">📄 Salary History</div>
+              <div class="tb-btn ghost">🖨 Bulk Print</div>
+            </div>
+          </div>
+          <div class="win-content" style="padding:14px;">
+            <div style="display:grid;grid-template-columns:320px 1fr;gap:14px;">
+              <div style="background:#fff;border:1px solid var(--gray2);border-radius:10px;padding:16px;">
+                <div style="font-size:12px;font-weight:700;color:var(--text);margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid var(--gray2);">💵 Process Salary Payment</div>
+                <div class="form-grid" style="gap:10px;">
+                  <div class="form-group"><div class="fg-label">Select Employee</div><select style="border:1px solid var(--gray2);border-radius:6px;padding:7px 10px;font-size:12px;width:100%;"><option>Ahmed Raza — EMP-001</option></select></div>
+                  <div class="form-group"><div class="fg-label">Salary Month</div><input style="border:1px solid var(--gray2);border-radius:6px;padding:7px 10px;font-size:12px;width:100%;" value="July 2026"></div>
+                  <div class="form-group"><div class="fg-label">Basic Salary (Rs.)</div><input style="border:1px solid var(--gray2);border-radius:6px;padding:7px 10px;font-size:12px;width:100%;font-weight:700;" value="18,000"></div>
+                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                    <div class="form-group"><div class="fg-label">Bonus (Rs.)</div><input style="border:1px solid var(--gray2);border-radius:6px;padding:7px 10px;font-size:12px;width:100%;" value="2,000"></div>
+                    <div class="form-group"><div class="fg-label">Deductions (Rs.)</div><input style="border:1px solid var(--gray2);border-radius:6px;padding:7px 10px;font-size:12px;width:100%;color:var(--red);" value="500"></div>
+                  </div>
+                  <div class="net-salary-box"><div class="ns-label">Net Salary Payable</div><div class="ns-val">Rs. 19,500</div></div>
+                  <div class="form-group"><div class="fg-label">Payment Method</div><select style="border:1px solid var(--gray2);border-radius:6px;padding:7px 10px;font-size:12px;width:100%;"><option>Cash</option><option>Bank Transfer</option></select></div>
+                  <div class="form-group"><div class="fg-label">Payment Date</div><input style="border:1px solid var(--gray2);border-radius:6px;padding:7px 10px;font-size:12px;width:100%;" value="2026-07-03"></div>
+                </div>
+                <div style="display:flex;gap:8px;margin-top:12px;">
+                  <div class="tb-btn" style="flex:1;text-align:center;padding:8px;">💾 Save</div>
+                  <div class="tb-btn ghost" style="flex:1;text-align:center;padding:8px;">🖨 Salary Slip</div>
+                </div>
+              </div>
+              <div>
+                <div style="font-size:12px;font-weight:700;color:var(--text);margin-bottom:10px;">📄 Salary Payment History</div>
+                <div style="background:#fff;border-radius:8px;border:1px solid var(--gray2);">
+                  <table class="data-table">
+                    <thead><tr><th>Employee</th><th>Month</th><th>Basic</th><th>Bonus</th><th>Deduction</th><th>Net Salary</th><th>Method</th><th>Date</th><th>Actions</th></tr></thead>
+                    <tbody>
+                      <tr><td><strong>Ahmed Raza</strong></td><td>Jul 2026</td><td>Rs. 18,000</td><td style="color:var(--green);">+2,000</td><td style="color:var(--red);">-500</td><td style="font-weight:700;color:var(--blue);">Rs. 19,500</td><td><span class="pill green">Cash</span></td><td>03 Jul</td><td><span style="color:var(--blue);cursor:pointer;font-size:11px;">🖨 Slip</span></td></tr>
+                      <tr><td><strong>Mazhar Iqbal</strong></td><td>Jul 2026</td><td>Rs. 14,000</td><td style="color:var(--green);">+0</td><td style="color:var(--red);">-0</td><td style="font-weight:700;color:var(--blue);">Rs. 14,000</td><td><span class="pill blue">Bank</span></td><td>02 Jul</td><td><span style="color:var(--blue);cursor:pointer;font-size:11px;">🖨 Slip</span></td></tr>
+                      <tr><td><strong>Sara Khan</strong></td><td>Jun 2026</td><td>Rs. 22,000</td><td style="color:var(--green);">+1,000</td><td style="color:var(--red);">-200</td><td style="font-weight:700;color:var(--blue);">Rs. 22,800</td><td><span class="pill green">Cash</span></td><td>30 Jun</td><td><span style="color:var(--blue);cursor:pointer;font-size:11px;">🖨 Slip</span></td></tr>
+                      <tr><td><strong>Usman Ali</strong></td><td>Jun 2026</td><td>Rs. 28,000</td><td style="color:var(--green);">+3,000</td><td style="color:var(--red);">-1,000</td><td style="font-weight:700;color:var(--blue);">Rs. 30,000</td><td><span class="pill green">Cash</span></td><td>30 Jun</td><td><span style="color:var(--blue);cursor:pointer;font-size:11px;">🖨 Slip</span></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════ PAGE 7 — ADVANCE MANAGEMENT -->
+<div class="slide content-slide">
+  <div class="slide-header"><span class="brand">Employee Salary &amp; Advance Management System</span><span class="pg">07 / 12</span></div>
+  <div class="slide-body">
+    <div class="section-label">UI Mockup</div>
+    <div class="slide-title">Advance (Udhar) Management Screen</div>
+    <div class="divider"></div>
+    <div class="desktop-window">
+      <div class="win-titlebar">
+        <span class="win-btn r"></span><span class="win-btn y"></span><span class="win-btn g"></span>
+        <span>Employee Salary &amp; Advance Management System — Advances</span>
+      </div>
+      <div class="win-body">
+        <div class="win-sidebar">
+          <div class="logo-area"><div class="app-name">Salary Manager Pro</div><div class="app-sub">v1.0 Professional</div></div>
+          <div class="nav-item"><span>📊</span>&nbsp; Dashboard</div>
+          <div class="nav-item"><span>👥</span>&nbsp; Employees</div>
+          <div class="nav-item"><span>💵</span>&nbsp; Salary</div>
+          <div class="nav-item active"><span>📋</span>&nbsp; Advances</div>
+          <div class="nav-item"><span>💳</span>&nbsp; Deposits</div>
+          <div class="nav-item"><span>📒</span>&nbsp; Ledger</div>
+          <div class="nav-item"><span>📈</span>&nbsp; Reports</div>
+          <div class="nav-item"><span>⚙️</span>&nbsp; Settings</div>
+        </div>
+        <div class="win-main">
+          <div class="win-toolbar">
+            <span style="font-size:13px;font-weight:700;color:var(--text);">📋 Advance (Udhar) Management</span>
+            <div style="margin-left:auto;display:flex;gap:8px;">
+              <div class="tb-btn">+ Add Advance</div>
+              <div class="tb-btn ghost">✏️ Edit</div>
+              <div class="tb-btn danger">🗑 Delete</div>
+            </div>
+          </div>
+          <div class="win-content" style="padding:14px;">
+            <div style="display:grid;grid-template-columns:300px 1fr;gap:14px;">
+              <div>
+                <div style="background:#fff;border:1px solid var(--gray2);border-radius:10px;padding:16px;margin-bottom:12px;">
+                  <div style="font-size:12px;font-weight:700;color:var(--text);margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--gray2);">📋 Add New Advance</div>
+                  <div class="form-grid" style="gap:10px;">
+                    <div class="form-group"><div class="fg-label">Select Employee</div><select style="border:1px solid var(--gray2);border-radius:6px;padding:7px 10px;font-size:12px;width:100%;"><option>Mazhar Iqbal — EMP-002</option></select></div>
+                    <div class="form-group"><div class="fg-label">Advance Amount (Rs.)</div><input style="border:1px solid var(--gray2);border-radius:6px;padding:7px 10px;font-size:12px;width:100%;font-weight:700;" placeholder="0.00"></div>
+                    <div class="form-group"><div class="fg-label">Reason / Purpose</div><textarea style="border:1px solid var(--gray2);border-radius:6px;padding:7px 10px;font-size:12px;width:100%;height:52px;resize:none;" placeholder="Medical, Personal, Emergency..."></textarea></div>
+                    <div class="form-group"><div class="fg-label">Date</div><input style="border:1px solid var(--gray2);border-radius:6px;padding:7px 10px;font-size:12px;width:100%;" value="2026-07-03"></div>
+                  </div>
+                  <div style="display:flex;gap:8px;margin-top:12px;">
+                    <div class="tb-btn" style="flex:1;text-align:center;padding:8px;">💾 Save</div>
+                    <div class="tb-btn ghost" style="flex:1;text-align:center;padding:8px;">✖ Cancel</div>
+                  </div>
+                </div>
+                <div style="display:flex;gap:8px;">
+                  <div style="flex:1;background:#FFF7ED;border:1px solid var(--orange-border);border-radius:8px;padding:11px;text-align:center;"><div style="font-size:16px;font-weight:800;color:var(--orange);">Rs. 84,500</div><div style="font-size:9.5px;color:var(--text3);">Total Advances</div></div>
+                  <div style="flex:1;background:var(--red-bg);border:1px solid var(--red-border);border-radius:8px;padding:11px;text-align:center;"><div style="font-size:16px;font-weight:800;color:var(--red);">Rs. 43,300</div><div style="font-size:9.5px;color:var(--text3);">Outstanding</div></div>
+                </div>
+              </div>
+              <div>
+                <div style="font-size:12px;font-weight:700;color:var(--text);margin-bottom:10px;">📋 Advance History</div>
+                <div style="background:#fff;border-radius:8px;border:1px solid var(--gray2);">
+                  <table class="data-table">
+                    <thead><tr><th>Employee</th><th>Amount</th><th>Reason</th><th>Date</th><th>Paid Back</th><th>Remaining</th><th>Status</th><th>Actions</th></tr></thead>
+                    <tbody>
+                      <tr><td><strong>Mazhar Iqbal</strong></td><td style="font-weight:700;color:var(--orange);">Rs. 12,500</td><td>Medical</td><td>15 Jun</td><td style="color:var(--green);">Rs. 0</td><td style="font-weight:700;color:var(--red);">Rs. 12,500</td><td><span class="pill red">Pending</span></td><td><span style="color:var(--blue);font-size:11px;cursor:pointer;margin-right:6px;">✏️</span><span style="color:var(--red);font-size:11px;cursor:pointer;">🗑</span></td></tr>
+                      <tr><td><strong>Ahmed Raza</strong></td><td style="font-weight:700;color:var(--orange);">Rs. 5,000</td><td>Personal</td><td>20 Jun</td><td style="color:var(--green);">Rs. 0</td><td style="font-weight:700;color:var(--red);">Rs. 5,000</td><td><span class="pill red">Pending</span></td><td><span style="color:var(--blue);font-size:11px;cursor:pointer;margin-right:6px;">✏️</span><span style="color:var(--red);font-size:11px;cursor:pointer;">🗑</span></td></tr>
+                      <tr><td><strong>Usman Ali</strong></td><td style="font-weight:700;color:var(--orange);">Rs. 10,000</td><td>Home Repair</td><td>01 Jun</td><td style="color:var(--green);">Rs. 2,000</td><td style="font-weight:700;color:var(--red);">Rs. 8,000</td><td><span class="pill orange">Partial</span></td><td><span style="color:var(--blue);font-size:11px;cursor:pointer;margin-right:6px;">✏️</span><span style="color:var(--red);font-size:11px;cursor:pointer;">🗑</span></td></tr>
+                      <tr><td><strong>Fatima Noor</strong></td><td style="font-weight:700;color:var(--orange);">Rs. 15,000</td><td>Emergency</td><td>10 May</td><td style="color:var(--green);">Rs. 0</td><td style="font-weight:700;color:var(--red);">Rs. 15,000</td><td><span class="pill red">Pending</span></td><td><span style="color:var(--blue);font-size:11px;cursor:pointer;margin-right:6px;">✏️</span><span style="color:var(--red);font-size:11px;cursor:pointer;">🗑</span></td></tr>
+                      <tr><td><strong>Sara Khan</strong></td><td style="font-weight:700;color:var(--orange);">Rs. 8,000</td><td>Education</td><td>01 May</td><td style="color:var(--green);">Rs. 8,000</td><td style="font-weight:700;color:var(--green);">Rs. 0</td><td><span class="pill green">Cleared</span></td><td><span style="color:var(--blue);font-size:11px;cursor:pointer;margin-right:6px;">✏️</span><span style="color:var(--red);font-size:11px;cursor:pointer;">🗑</span></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════ PAGE 8 — DEPOSITS -->
+<div class="slide content-slide">
+  <div class="slide-header"><span class="brand">Employee Salary &amp; Advance Management System</span><span class="pg">08 / 12</span></div>
+  <div class="slide-body">
+    <div class="section-label">UI Mockup</div>
+    <div class="slide-title">Employee Deposit Management Screen</div>
+    <div class="divider"></div>
+    <div class="desktop-window">
+      <div class="win-titlebar">
+        <span class="win-btn r"></span><span class="win-btn y"></span><span class="win-btn g"></span>
+        <span>Employee Salary &amp; Advance Management System — Deposits</span>
+      </div>
+      <div class="win-body">
+        <div class="win-sidebar">
+          <div class="logo-area"><div class="app-name">Salary Manager Pro</div><div class="app-sub">v1.0 Professional</div></div>
+          <div class="nav-item"><span>📊</span>&nbsp; Dashboard</div>
+          <div class="nav-item"><span>👥</span>&nbsp; Employees</div>
+          <div class="nav-item"><span>💵</span>&nbsp; Salary</div>
+          <div class="nav-item"><span>📋</span>&nbsp; Advances</div>
+          <div class="nav-item active"><span>💳</span>&nbsp; Deposits</div>
+          <div class="nav-item"><span>📒</span>&nbsp; Ledger</div>
+          <div class="nav-item"><span>📈</span>&nbsp; Reports</div>
+          <div class="nav-item"><span>⚙️</span>&nbsp; Settings</div>
+        </div>
+        <div class="win-main">
+          <div class="win-toolbar">
+            <span style="font-size:13px;font-weight:700;color:var(--text);">💳 Employee Deposit / Repayment</span>
+            <div style="margin-left:auto;display:flex;gap:8px;">
+              <div class="tb-btn">+ Record Deposit</div>
+              <div class="tb-btn ghost">📤 Export</div>
+            </div>
+          </div>
+          <div class="win-content" style="padding:14px;">
+            <div style="display:grid;grid-template-columns:300px 1fr;gap:14px;">
+              <div>
+                <div style="background:#fff;border:1px solid var(--gray2);border-radius:10px;padding:16px;margin-bottom:12px;">
+                  <div style="font-size:12px;font-weight:700;color:var(--text);margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--gray2);">💳 Record Deposit / Repayment</div>
+                  <div class="form-grid" style="gap:10px;">
+                    <div class="form-group"><div class="fg-label">Select Employee</div><select style="border:1px solid var(--gray2);border-radius:6px;padding:7px 10px;font-size:12px;width:100%;"><option>Mazhar Iqbal — EMP-002</option></select></div>
+                    <div style="background:var(--orange-bg);border:1px solid var(--orange-border);border-radius:7px;padding:9px 12px;">
+                      <div style="font-size:9.5px;font-weight:600;color:var(--orange);text-transform:uppercase;">Outstanding Balance</div>
+                      <div style="font-size:18px;font-weight:800;color:var(--red);">Rs. 12,500</div>
+                    </div>
+                    <div class="form-group"><div class="fg-label">Deposit Amount (Rs.)</div><input style="border:1px solid var(--gray2);border-radius:6px;padding:7px 10px;font-size:12px;width:100%;font-weight:700;" placeholder="0.00"></div>
+                    <div class="form-group"><div class="fg-label">Payment Date</div><input style="border:1px solid var(--gray2);border-radius:6px;padding:7px 10px;font-size:12px;width:100%;" value="2026-07-03"></div>
+                    <div class="form-group"><div class="fg-label">Notes</div><textarea style="border:1px solid var(--gray2);border-radius:6px;padding:7px 10px;font-size:12px;width:100%;height:52px;resize:none;" placeholder="Optional notes..."></textarea></div>
+                  </div>
+                  <div style="display:flex;gap:8px;margin-top:12px;">
+                    <div class="tb-btn" style="flex:1;text-align:center;padding:8px;">💾 Save</div>
+                    <div class="tb-btn ghost" style="flex:1;text-align:center;padding:8px;">🖨 Receipt</div>
+                  </div>
+                </div>
+                <div style="display:flex;gap:8px;">
+                  <div style="flex:1;background:var(--purple-bg);border:1px solid var(--purple-border);border-radius:8px;padding:11px;text-align:center;"><div style="font-size:15px;font-weight:800;color:var(--purple);">Rs. 41,200</div><div style="font-size:9.5px;color:var(--text3);">Total Received</div></div>
+                  <div style="flex:1;background:var(--green-bg);border:1px solid var(--green-border);border-radius:8px;padding:11px;text-align:center;"><div style="font-size:15px;font-weight:800;color:var(--green);">38</div><div style="font-size:9.5px;color:var(--text3);">Total Deposits</div></div>
+                </div>
+              </div>
+              <div>
+                <div style="font-size:12px;font-weight:700;color:var(--text);margin-bottom:10px;">💳 Deposit History</div>
+                <div style="background:#fff;border-radius:8px;border:1px solid var(--gray2);">
+                  <table class="data-table">
+                    <thead><tr><th>Employee</th><th>Deposit Amount</th><th>Previous Balance</th><th>New Balance</th><th>Date</th><th>Notes</th><th>Receipt</th></tr></thead>
+                    <tbody>
+                      <tr><td><strong>Mazhar Iqbal</strong></td><td style="font-weight:700;color:var(--purple);">Rs. 2,500</td><td style="color:var(--red);">Rs. 15,000</td><td style="font-weight:700;color:var(--orange);">Rs. 12,500</td><td>01 Jul</td><td>Monthly deduction</td><td><span style="color:var(--blue);font-size:11px;cursor:pointer;">🖨 Print</span></td></tr>
+                      <tr><td><strong>Usman Ali</strong></td><td style="font-weight:700;color:var(--purple);">Rs. 2,000</td><td style="color:var(--red);">Rs. 10,000</td><td style="font-weight:700;color:var(--orange);">Rs. 8,000</td><td>01 Jul</td><td>Partial repayment</td><td><span style="color:var(--blue);font-size:11px;cursor:pointer;">🖨 Print</span></td></tr>
+                      <tr><td><strong>Sara Khan</strong></td><td style="font-weight:700;color:var(--purple);">Rs. 4,000</td><td style="color:var(--orange);">Rs. 4,000</td><td style="font-weight:700;color:var(--green);">Rs. 0</td><td>28 Jun</td><td>Final clearance</td><td><span style="color:var(--blue);font-size:11px;cursor:pointer;">🖨 Print</span></td></tr>
+                      <tr><td><strong>Ahmed Raza</strong></td><td style="font-weight:700;color:var(--purple);">Rs. 1,000</td><td style="color:var(--red);">Rs. 6,000</td><td style="font-weight:700;color:var(--orange);">Rs. 5,000</td><td>15 Jun</td><td>—</td><td><span style="color:var(--blue);font-size:11px;cursor:pointer;">🖨 Print</span></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════ PAGE 9 — EMPLOYEE LEDGER -->
+<div class="slide content-slide">
+  <div class="slide-header"><span class="brand">Employee Salary &amp; Advance Management System</span><span class="pg">09 / 12</span></div>
+  <div class="slide-body">
+    <div class="section-label">UI Mockup</div>
+    <div class="slide-title">Employee Ledger — Complete Account Statement</div>
+    <div class="divider"></div>
+    <div class="desktop-window">
+      <div class="win-titlebar">
+        <span class="win-btn r"></span><span class="win-btn y"></span><span class="win-btn g"></span>
+        <span>Employee Salary &amp; Advance Management System — Employee Ledger</span>
+      </div>
+      <div class="win-body">
+        <div class="win-sidebar">
+          <div class="logo-area"><div class="app-name">Salary Manager Pro</div><div class="app-sub">v1.0 Professional</div></div>
+          <div class="nav-item"><span>📊</span>&nbsp; Dashboard</div>
+          <div class="nav-item"><span>👥</span>&nbsp; Employees</div>
+          <div class="nav-item"><span>💵</span>&nbsp; Salary</div>
+          <div class="nav-item"><span>📋</span>&nbsp; Advances</div>
+          <div class="nav-item"><span>💳</span>&nbsp; Deposits</div>
+          <div class="nav-item active"><span>📒</span>&nbsp; Ledger</div>
+          <div class="nav-item"><span>📈</span>&nbsp; Reports</div>
+          <div class="nav-item"><span>⚙️</span>&nbsp; Settings</div>
+        </div>
+        <div class="win-main">
+          <div class="win-toolbar">
+            <select style="border:1px solid var(--gray2);border-radius:6px;padding:5px 10px;font-size:11px;"><option>Mazhar Iqbal — EMP-002</option></select>
+            <input style="border:1px solid var(--gray2);border-radius:6px;padding:5px 8px;font-size:11px;width:100px;" value="2026-01-01">
+            <span style="font-size:11px;color:var(--text3);">to</span>
+            <input style="border:1px solid var(--gray2);border-radius:6px;padding:5px 8px;font-size:11px;width:100px;" value="2026-07-03">
+            <div class="tb-btn">🔍 View Ledger</div>
+            <div style="margin-left:auto;display:flex;gap:8px;">
+              <div class="tb-btn ghost">🖨 Print</div>
+              <div class="tb-btn ghost" style="background:var(--orange-bg);border-color:var(--orange-border);color:var(--orange);">📄 PDF</div>
+              <div class="tb-btn ghost" style="background:var(--green-bg);border-color:var(--green-border);color:var(--green);">📊 Excel</div>
+            </div>
+          </div>
+          <div class="win-content" style="padding:14px;">
+            <!-- Employee Info Bar -->
+            <div style="background:#fff;border:1px solid var(--gray2);border-radius:8px;padding:12px 16px;margin-bottom:12px;display:flex;align-items:center;gap:20px;">
+              <div style="width:40px;height:40px;border-radius:50%;background:var(--blue);display:flex;align-items:center;justify-content:center;color:#fff;font-size:16px;font-weight:700;flex-shrink:0;">BH</div>
+              <div style="flex:1;"><div style="font-size:13px;font-weight:700;color:var(--text);">Mazhar Iqbal</div><div style="font-size:11px;color:var(--text3);">EMP-002 · Machine Operator · Joined: Jan 2024</div></div>
+              <div style="font-size:11px;color:var(--text3);">Monthly Salary: <strong style="color:var(--blue);">Rs. 14,000</strong></div>
+              <div style="font-size:11px;color:var(--text3);">Phone: <strong>0301-9876543</strong></div>
+            </div>
+            <!-- Summary Cards -->
+            <div class="ledger-header">
+              <div class="ledger-stat"><div class="ls-label">Total Salary Paid</div><div class="ls-val" style="color:var(--green);">Rs. 84,000</div></div>
+              <div class="ledger-stat"><div class="ls-label">Total Advances Given</div><div class="ls-val" style="color:var(--orange);">Rs. 18,500</div></div>
+              <div class="ledger-stat"><div class="ls-label">Total Deposits Made</div><div class="ls-val" style="color:var(--purple);">Rs. 6,000</div></div>
+              <div class="ledger-stat" style="background:var(--red-bg);border:1px solid var(--red-border);border-radius:8px;"><div class="ls-label" style="color:var(--red);">Outstanding Balance</div><div class="ls-val" style="color:var(--red);">Rs. 12,500</div></div>
+            </div>
+            <!-- Transaction Table -->
+            <div style="background:#fff;border-radius:8px;border:1px solid var(--gray2);">
+              <table class="data-table" style="font-size:11px;">
+                <thead><tr><th>#</th><th>Date</th><th>Description</th><th>Type</th><th>Debit (Given)</th><th>Credit (Received)</th><th>Running Balance</th></tr></thead>
+                <tbody>
+                  <tr style="background:#F8FAFC;"><td colspan="7" style="font-weight:700;color:var(--text2);padding:6px 11px;font-size:10px;">Opening Balance — January 2026</td></tr>
+                  <tr><td style="color:var(--text3);">1</td><td>31 Jan</td><td>January 2026 Salary</td><td><span class="pill green">Salary</span></td><td>—</td><td style="font-weight:700;color:var(--green);">Rs. 14,000</td><td style="font-weight:700;">Rs. 14,000 Cr</td></tr>
+                  <tr><td style="color:var(--text3);">2</td><td>15 Feb</td><td>Advance — Medical Emergency</td><td><span class="pill orange">Advance</span></td><td style="font-weight:700;color:var(--orange);">Rs. 8,500</td><td>—</td><td style="font-weight:700;color:var(--orange);">Rs. 8,500 Dr</td></tr>
+                  <tr><td style="color:var(--text3);">3</td><td>28 Feb</td><td>February 2026 Salary</td><td><span class="pill green">Salary</span></td><td>—</td><td style="font-weight:700;color:var(--green);">Rs. 14,000</td><td style="font-weight:700;">Rs. 5,500 Cr</td></tr>
+                  <tr><td style="color:var(--text3);">4</td><td>10 Mar</td><td>Advance — Personal</td><td><span class="pill orange">Advance</span></td><td style="font-weight:700;color:var(--orange);">Rs. 4,000</td><td>—</td><td style="font-weight:700;color:var(--red);">Rs. 12,500 Dr</td></tr>
+                  <tr><td style="color:var(--text3);">5</td><td>01 Jul</td><td>Deposit / Repayment</td><td><span class="pill purple">Deposit</span></td><td>—</td><td style="font-weight:700;color:var(--purple);">Rs. 2,500</td><td style="font-weight:700;color:var(--red);">Rs. 12,500 Dr</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════ PAGE 10 — REPORTS -->
+<div class="slide content-slide">
+  <div class="slide-header"><span class="brand">Employee Salary &amp; Advance Management System</span><span class="pg">10 / 12</span></div>
+  <div class="slide-body">
+    <div class="section-label">UI Mockup</div>
+    <div class="slide-title">Reports Dashboard Screen</div>
+    <div class="divider"></div>
+    <div class="desktop-window">
+      <div class="win-titlebar">
+        <span class="win-btn r"></span><span class="win-btn y"></span><span class="win-btn g"></span>
+        <span>Employee Salary &amp; Advance Management System — Reports</span>
+      </div>
+      <div class="win-body">
+        <div class="win-sidebar">
+          <div class="logo-area"><div class="app-name">Salary Manager Pro</div><div class="app-sub">v1.0 Professional</div></div>
+          <div class="nav-item"><span>📊</span>&nbsp; Dashboard</div>
+          <div class="nav-item"><span>👥</span>&nbsp; Employees</div>
+          <div class="nav-item"><span>💵</span>&nbsp; Salary</div>
+          <div class="nav-item"><span>📋</span>&nbsp; Advances</div>
+          <div class="nav-item"><span>💳</span>&nbsp; Deposits</div>
+          <div class="nav-item"><span>📒</span>&nbsp; Ledger</div>
+          <div class="nav-item active"><span>📈</span>&nbsp; Reports</div>
+          <div class="nav-item"><span>⚙️</span>&nbsp; Settings</div>
+        </div>
+        <div class="win-main">
+          <div class="win-toolbar">
+            <span style="font-size:13px;font-weight:700;color:var(--text);">📈 Business Reports</span>
+            <div style="margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <select style="border:1px solid var(--gray2);border-radius:6px;padding:5px 9px;font-size:11px;"><option>All Employees</option><option>Ahmed Raza</option></select>
+              <input style="border:1px solid var(--gray2);border-radius:6px;padding:5px 8px;font-size:11px;width:98px;" value="2026-07-01">
+              <input style="border:1px solid var(--gray2);border-radius:6px;padding:5px 8px;font-size:11px;width:98px;" value="2026-07-31">
+              <div class="tb-btn">🔍 Generate</div>
+              <div class="tb-btn ghost">🖨 Print</div>
+              <div class="tb-btn ghost" style="background:var(--orange-bg);border-color:var(--orange-border);color:var(--orange);">📄 PDF</div>
+              <div class="tb-btn ghost" style="background:var(--green-bg);border-color:var(--green-border);color:var(--green);">📊 Excel</div>
+            </div>
+          </div>
+          <div class="win-content" style="padding:14px;">
+            <!-- Report Type Selection -->
+            <div style="display:flex;gap:8px;margin-bottom:14px;">
+              <div style="flex:1;background:var(--blue);color:#fff;border-radius:8px;padding:10px;text-align:center;cursor:pointer;"><div style="font-size:16px;">💵</div><div style="font-size:11px;font-weight:700;margin-top:4px;">Salary Report</div></div>
+              <div style="flex:1;background:#fff;border:1px solid var(--gray2);border-radius:8px;padding:10px;text-align:center;cursor:pointer;"><div style="font-size:16px;">📋</div><div style="font-size:11px;font-weight:700;margin-top:4px;color:var(--text2);">Advance Report</div></div>
+              <div style="flex:1;background:#fff;border:1px solid var(--gray2);border-radius:8px;padding:10px;text-align:center;cursor:pointer;"><div style="font-size:16px;">💳</div><div style="font-size:11px;font-weight:700;margin-top:4px;color:var(--text2);">Deposit Report</div></div>
+              <div style="flex:1;background:#fff;border:1px solid var(--gray2);border-radius:8px;padding:10px;text-align:center;cursor:pointer;"><div style="font-size:16px;">📒</div><div style="font-size:11px;font-weight:700;margin-top:4px;color:var(--text2);">Employee Ledger</div></div>
+              <div style="flex:1;background:#fff;border:1px solid var(--gray2);border-radius:8px;padding:10px;text-align:center;cursor:pointer;"><div style="font-size:16px;">📊</div><div style="font-size:11px;font-weight:700;margin-top:4px;color:var(--text2);">Monthly Summary</div></div>
+            </div>
+            <!-- KPIs -->
+            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px;">
+              <div style="background:var(--blue-light);border:1px solid #C5DAEF;border-radius:8px;padding:11px;text-align:center;"><div style="font-size:16px;font-weight:800;color:var(--blue);">Rs. 312,000</div><div style="font-size:9.5px;color:var(--blue-mid);font-weight:600;">💵 Total Salaries Paid</div></div>
+              <div style="background:var(--orange-bg);border:1px solid var(--orange-border);border-radius:8px;padding:11px;text-align:center;"><div style="font-size:16px;font-weight:800;color:var(--orange);">Rs. 84,500</div><div style="font-size:9.5px;color:var(--orange);font-weight:600;">📋 Total Advances Given</div></div>
+              <div style="background:var(--purple-bg);border:1px solid var(--purple-border);border-radius:8px;padding:11px;text-align:center;"><div style="font-size:16px;font-weight:800;color:var(--purple);">Rs. 41,200</div><div style="font-size:9.5px;color:var(--purple);font-weight:600;">💳 Total Deposits Received</div></div>
+              <div style="background:var(--red-bg);border:1px solid var(--red-border);border-radius:8px;padding:11px;text-align:center;"><div style="font-size:16px;font-weight:800;color:var(--red);">Rs. 43,300</div><div style="font-size:9.5px;color:var(--red);font-weight:600;">⚠ Outstanding Balance</div></div>
+            </div>
+            <!-- Report Preview -->
+            <div style="background:#fff;border-radius:8px;border:1px solid var(--gray2);padding:12px;">
+              <div style="font-size:11px;font-weight:700;margin-bottom:8px;color:var(--text);">📋 Salary Report Preview — July 2026</div>
+              <table class="data-table" style="font-size:11px;">
+                <thead><tr><th>Emp ID</th><th>Employee Name</th><th>Designation</th><th>Basic Salary</th><th>Bonus</th><th>Deduction</th><th>Net Paid</th><th>Method</th><th>Date</th></tr></thead>
+                <tbody>
+                  <tr><td>EMP-001</td><td><strong>Ahmed Raza</strong></td><td>Prod. Manager</td><td>Rs. 18,000</td><td style="color:var(--green);">+2,000</td><td style="color:var(--red);">-500</td><td style="font-weight:700;color:var(--blue);">Rs. 19,500</td><td>Cash</td><td>03 Jul</td></tr>
+                  <tr><td>EMP-002</td><td><strong>Mazhar Iqbal</strong></td><td>Mach. Operator</td><td>Rs. 14,000</td><td style="color:var(--green);">+0</td><td style="color:var(--red);">-0</td><td style="font-weight:700;color:var(--blue);">Rs. 14,000</td><td>Bank</td><td>02 Jul</td></tr>
+                  <tr><td>EMP-003</td><td><strong>Sara Khan</strong></td><td>Accounts Clerk</td><td>Rs. 22,000</td><td style="color:var(--green);">+1,000</td><td style="color:var(--red);">-200</td><td style="font-weight:700;color:var(--blue);">Rs. 22,800</td><td>Cash</td><td>03 Jul</td></tr>
+                  <tr style="background:#F8FAFC;font-weight:700;"><td colspan="6" style="text-align:right;padding:7px 11px;color:var(--text2);">Total Paid This Month:</td><td style="color:var(--blue);font-weight:800;font-size:13px;">Rs. 56,300</td><td colspan="2"></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════ PAGE 11 — TECHNOLOGY & BENEFITS -->
+<div class="slide content-slide">
+  <div class="slide-header"><span class="brand">Employee Salary &amp; Advance Management System</span><span class="pg">11 / 12</span></div>
+  <div class="slide-body">
+    <div class="section-label">Technical Specifications &amp; Value</div>
+    <div class="slide-title">Technology &amp; Benefits</div>
+    <div class="divider"></div>
+    <div class="cards-grid cards-4" style="margin-bottom:18px;">
+      <div class="tech-card">
+        <div class="tech-icon">🖥️</div>
+        <div><div class="tech-label">Platform</div><div class="tech-val">Windows Desktop</div><div class="tech-sub">Compatible with Windows 10 &amp; 11</div></div>
+      </div>
+      <div class="tech-card">
+        <div class="tech-icon" style="background:var(--orange-bg);">🗄️</div>
+        <div><div class="tech-label">Database</div><div class="tech-val">SQLite</div><div class="tech-sub">Embedded — no server setup needed</div></div>
+      </div>
+      <div class="tech-card">
+        <div class="tech-icon" style="background:var(--green-bg);">📶</div>
+        <div><div class="tech-label">Internet</div><div class="tech-val">Not Required</div><div class="tech-sub">100% offline operation, always available</div></div>
+      </div>
+      <div class="tech-card">
+        <div class="tech-icon" style="background:var(--purple-bg);">⚡</div>
+        <div><div class="tech-label">Performance</div><div class="tech-val">Ultra Fast</div><div class="tech-sub">Instant startup, smooth on any PC</div></div>
+      </div>
+    </div>
+    <div class="cards-grid cards-4" style="margin-bottom:18px;">
+      <div class="tech-card">
+        <div class="tech-icon" style="background:var(--red-bg);">🔒</div>
+        <div><div class="tech-label">Security</div><div class="tech-val">Secure Local Data</div><div class="tech-sub">Data never sent to any server</div></div>
+      </div>
+      <div class="tech-card">
+        <div class="tech-icon" style="background:var(--teal-bg);">🖨️</div>
+        <div><div class="tech-label">Printing</div><div class="tech-val">Fully Supported</div><div class="tech-sub">Salary slips, receipts &amp; ledgers</div></div>
+      </div>
+      <div class="tech-card">
+        <div class="tech-icon" style="background:var(--orange-bg);">📄</div>
+        <div><div class="tech-label">PDF Export</div><div class="tech-val">Supported</div><div class="tech-sub">All reports exportable to PDF</div></div>
+      </div>
+      <div class="tech-card">
+        <div class="tech-icon" style="background:var(--green-bg);">💾</div>
+        <div><div class="tech-label">Easy Backup</div><div class="tech-val">Single File</div><div class="tech-sub">Copy one file to back up all data</div></div>
+      </div>
+    </div>
+    <div style="background:linear-gradient(90deg,#002d5c,var(--blue),var(--accent));border-radius:12px;padding:20px 28px;display:flex;justify-content:space-between;align-items:center;">
+      <div style="color:#fff;">
+        <div style="font-size:17px;font-weight:800;margin-bottom:6px;">One-Time Investment. Complete Solution.</div>
+        <div style="font-size:13px;opacity:.8;line-height:1.6;">No monthly subscriptions. No hidden costs. Pay once and manage your entire<br>workforce's salary, advances, and deposits — forever.</div>
+      </div>
+      <div style="display:flex;gap:16px;">
+        <div style="text-align:center;background:rgba(255,255,255,.12);border-radius:10px;padding:12px 20px;color:#fff;"><div style="font-size:20px;font-weight:800;color:#7DD3FC;">4GB</div><div style="font-size:9.5px;opacity:.6;">Min RAM</div></div>
+        <div style="text-align:center;background:rgba(255,255,255,.12);border-radius:10px;padding:12px 20px;color:#fff;"><div style="font-size:20px;font-weight:800;color:#7DD3FC;">200MB</div><div style="font-size:9.5px;opacity:.6;">Disk Space</div></div>
+        <div style="text-align:center;background:rgba(255,255,255,.12);border-radius:10px;padding:12px 20px;color:#fff;"><div style="font-size:20px;font-weight:800;color:#7DD3FC;">Win 10+</div><div style="font-size:9.5px;opacity:.6;">OS Version</div></div>
+        <div style="text-align:center;background:rgba(255,255,255,.15);border-radius:10px;padding:12px 20px;color:#fff;"><div style="font-size:20px;font-weight:800;color:#86EFAC;">FREE</div><div style="font-size:9.5px;opacity:.6;">Subscription</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════ PAGE 12 — THANK YOU -->
+<div class="slide">
+  <div class="thankyou">
+    <div style="background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:50px;padding:8px 24px;font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.8);margin-bottom:28px;">Employee Salary &amp; Advance Management System</div>
+    <h1 style="font-size:60px;font-weight:800;color:#fff;margin-bottom:14px;">Thank <span style="color:#7DD3FC;">You</span></h1>
+    <p style="font-size:17px;color:rgba(255,255,255,.75);margin-bottom:16px;max-width:560px;line-height:1.6;">We are ready to build this solution and help your business manage every employee's financial record with confidence and clarity.</p>
+    <div style="background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:14px 40px;margin-bottom:44px;color:rgba(255,255,255,.82);font-size:14px;font-style:italic;">
+      "Questions, feedback, or ready to move forward? We are here to help."
+    </div>
+    <div style="display:flex;gap:18px;justify-content:center;margin-bottom:44px;">
+      <div class="contact-card"><div class="cc-label">Questions &amp; Discussion</div><div class="cc-val">💬 Open for Discussion</div></div>
+      <div class="contact-card"><div class="cc-label">Project Contact</div><div class="cc-val">📧 rizwan.ishangi@gmail.com</div></div>
+      <div class="contact-card"><div class="cc-label">Phone / WhatsApp</div><div class="cc-val">📱 +92 346 799 1895</div></div>
+      <div class="contact-card"><div class="cc-label">Document</div><div class="cc-val">📄 Proposal v1.0 · July 2026</div></div>
+    </div>
+    <div style="display:flex;gap:16px;justify-content:center;">
+      <div style="background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:8px;padding:10px 22px;color:#fff;font-size:12px;font-weight:600;">🖥️ Windows Desktop</div>
+      <div style="background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:8px;padding:10px 22px;color:#fff;font-size:12px;font-weight:600;">🗄️ SQLite Offline</div>
+      <div style="background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:8px;padding:10px 22px;color:#fff;font-size:12px;font-weight:600;">💵 Salary Management</div>
+      <div style="background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:8px;padding:10px 22px;color:#fff;font-size:12px;font-weight:600;">📋 Advance Tracking</div>
+      <div style="background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:8px;padding:10px 22px;color:#fff;font-size:12px;font-weight:600;">📊 Professional Reports</div>
+    </div>
+  </div>
+</div>
+
+<!-- PDF Export Tip -->
+<div style="width:1280px;margin:32px auto 48px;background:#fff;border-radius:12px;padding:22px 30px;border:2px dashed var(--blue);display:flex;align-items:center;gap:18px;box-shadow:0 4px 20px rgba(0,0,0,.07);">
+  <span style="font-size:30px;">🖨️</span>
+  <div>
+    <div style="font-size:14px;font-weight:700;color:var(--blue);margin-bottom:4px;">Export as PDF</div>
+    <div style="font-size:13px;color:var(--text2);line-height:1.6;">Open in <strong>Google Chrome</strong> or <strong>Microsoft Edge</strong> → Press <kbd style="background:var(--gray);border:1px solid var(--gray2);padding:2px 8px;border-radius:4px;">Ctrl + P</kbd> → Set <strong>Destination</strong> to <em>"Save as PDF"</em> → Layout: <em>Landscape</em> → Disable headers/footers → Click <strong>Save</strong>.</div>
+  </div>
+</div>
+</body>
+</html>

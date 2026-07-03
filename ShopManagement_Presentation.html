@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simple Shop Management System — Client Presentation</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Segoe+UI:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap');
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Inter',sans-serif;background:#f0f2f5;color:#1a1a2e;}
+.slide{width:1280px;min-height:720px;margin:24px auto;background:#fff;border-radius:16px;
+  box-shadow:0 8px 40px rgba(0,0,0,0.13);overflow:hidden;position:relative;page-break-after:always;}
+/* ── COLORS ── */
+:root{
+  --blue:#0066CC;--blue-dark:#004999;--blue-light:#E8F1FC;--blue-mid:#3385D6;
+  --accent:#00A3E0;--gray:#F5F6FA;--gray2:#E9ECF2;--gray3:#C8CDD8;
+  --text:#1A1A2E;--text2:#4A5568;--text3:#8A94A6;--white:#fff;
+  --green:#22C55E;--orange:#F59E0B;--red:#EF4444;--purple:#8B5CF6;
+}
+</style>
+<style>
+/* ── SLIDE HEADER BAR ── */
+.slide-header{display:flex;align-items:center;justify-content:space-between;
+  padding:14px 40px;background:var(--blue);color:#fff;}
+.slide-header .brand{font-size:13px;font-weight:600;letter-spacing:.5px;opacity:.9;}
+.slide-header .pg{font-size:12px;opacity:.7;font-weight:500;}
+/* ── COVER ── */
+.cover{background:linear-gradient(135deg,#003d7a 0%,#0066CC 45%,#00A3E0 100%);
+  min-height:720px;display:flex;flex-direction:column;justify-content:center;align-items:center;
+  text-align:center;padding:60px 80px;position:relative;overflow:hidden;}
+.cover::before{content:'';position:absolute;top:-120px;right:-120px;width:480px;height:480px;
+  border-radius:50%;background:rgba(255,255,255,.05);}
+.cover::after{content:'';position:absolute;bottom:-80px;left:-80px;width:320px;height:320px;
+  border-radius:50%;background:rgba(255,255,255,.04);}
+.cover .badge{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);
+  color:#fff;padding:6px 20px;border-radius:50px;font-size:12px;font-weight:600;
+  letter-spacing:1px;text-transform:uppercase;margin-bottom:32px;display:inline-block;}
+.cover h1{font-size:52px;font-weight:800;color:#fff;line-height:1.1;margin-bottom:16px;
+  text-shadow:0 2px 20px rgba(0,0,0,.2);}
+.cover h1 span{color:#7DD3FC;}
+.cover .subtitle{font-size:18px;color:rgba(255,255,255,.8);font-weight:400;margin-bottom:48px;max-width:600px;}
+.cover .tags{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-bottom:56px;}
+.cover .tag{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);
+  color:#fff;padding:8px 20px;border-radius:8px;font-size:13px;font-weight:500;display:flex;align-items:center;gap:8px;}
+.cover .tag .dot{width:8px;height:8px;border-radius:50%;background:#7DD3FC;}
+.cover .prepared{background:rgba(255,255,255,.08);border-top:1px solid rgba(255,255,255,.15);
+  padding:24px 48px;border-radius:12px;color:rgba(255,255,255,.85);font-size:14px;}
+.cover .prepared strong{color:#fff;display:block;font-size:16px;margin-bottom:4px;}
+</style>
+<style>
+/* ── CONTENT SLIDE LAYOUT ── */
+.content-slide{min-height:720px;display:flex;flex-direction:column;}
+.slide-body{flex:1;padding:44px 56px;}
+.section-label{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+  color:var(--blue);margin-bottom:10px;}
+.slide-title{font-size:32px;font-weight:800;color:var(--text);margin-bottom:8px;line-height:1.15;}
+.slide-desc{font-size:15px;color:var(--text2);margin-bottom:36px;max-width:700px;line-height:1.6;}
+.divider{width:56px;height:4px;background:var(--blue);border-radius:2px;margin-bottom:32px;}
+/* ── CARDS GRID ── */
+.cards-grid{display:grid;gap:20px;}
+.cards-2{grid-template-columns:repeat(2,1fr);}
+.cards-3{grid-template-columns:repeat(3,1fr);}
+.cards-4{grid-template-columns:repeat(4,1fr);}
+.cards-5{grid-template-columns:repeat(5,1fr);}
+.card{background:var(--gray);border:1px solid var(--gray2);border-radius:12px;padding:24px;
+  transition:all .2s;}
+.card.blue{background:var(--blue-light);border-color:#C5DAEF;}
+.card.white{background:#fff;border-color:var(--gray2);box-shadow:0 2px 12px rgba(0,0,0,.06);}
+.card-icon{width:44px;height:44px;border-radius:10px;background:var(--blue);
+  display:flex;align-items:center;justify-content:center;margin-bottom:16px;font-size:20px;}
+.card-icon.green{background:#DCFCE7;} .card-icon.orange{background:#FEF3C7;}
+.card-icon.purple{background:#EDE9FE;} .card-icon.red{background:#FEE2E2;}
+.card-icon.blue{background:var(--blue-light);}
+.card h3{font-size:16px;font-weight:700;color:var(--text);margin-bottom:8px;}
+.card p{font-size:13px;color:var(--text2);line-height:1.6;}
+/* ── DESKTOP MOCKUP ── */
+.desktop-window{background:var(--gray);border:1px solid var(--gray2);border-radius:12px;
+  overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,.1);}
+.win-titlebar{background:#2D3748;padding:10px 16px;display:flex;align-items:center;gap:8px;}
+.win-btn{width:12px;height:12px;border-radius:50%;}
+.win-btn.red{background:#FF5F57;} .win-btn.yellow{background:#FEBC2E;} .win-btn.green{background:#28C840;}
+.win-titlebar span{color:rgba(255,255,255,.7);font-size:12px;margin-left:12px;font-weight:500;}
+.win-body{display:flex;min-height:380px;}
+.win-sidebar{width:200px;background:#1E2A3A;padding:16px 0;flex-shrink:0;}
+.win-sidebar .logo-area{padding:12px 20px 20px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:8px;}
+.win-sidebar .logo-area .app-name{font-size:13px;font-weight:700;color:#fff;}
+.win-sidebar .logo-area .app-sub{font-size:10px;color:rgba(255,255,255,.4);}
+.nav-item{padding:9px 20px;font-size:12px;color:rgba(255,255,255,.6);cursor:pointer;
+  display:flex;align-items:center;gap:10px;border-left:3px solid transparent;}
+.nav-item.active{color:#fff;background:rgba(0,102,204,.4);border-left-color:var(--blue);}
+.nav-item .ni{font-size:14px;}
+.win-main{flex:1;display:flex;flex-direction:column;}
+.win-toolbar{background:#fff;border-bottom:1px solid var(--gray2);padding:8px 20px;
+  display:flex;align-items:center;gap:12px;}
+.toolbar-btn{background:var(--blue);color:#fff;padding:5px 14px;border-radius:6px;
+  font-size:11px;font-weight:600;cursor:pointer;}
+.toolbar-btn.ghost{background:transparent;border:1px solid var(--gray3);color:var(--text2);}
+.win-content{flex:1;padding:20px;background:var(--gray);}
+</style>
+<style>
+/* ── STAT CARDS ── */
+.stat-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px;}
+.stat-card{background:#fff;border-radius:8px;padding:14px;border:1px solid var(--gray2);}
+.stat-card .lbl{font-size:10px;color:var(--text3);font-weight:600;text-transform:uppercase;letter-spacing:.5px;}
+.stat-card .val{font-size:20px;font-weight:800;color:var(--text);margin:4px 0;}
+.stat-card .chg{font-size:10px;color:var(--green);}
+/* ── TABLE ── */
+.data-table{width:100%;border-collapse:collapse;font-size:12px;}
+.data-table th{background:#F8FAFC;color:var(--text2);font-weight:600;padding:9px 12px;
+  text-align:left;border-bottom:2px solid var(--gray2);}
+.data-table td{padding:8px 12px;border-bottom:1px solid var(--gray2);color:var(--text);}
+.data-table tr:last-child td{border-bottom:none;}
+.badge-pill{padding:2px 8px;border-radius:50px;font-size:10px;font-weight:600;}
+.badge-pill.green{background:#DCFCE7;color:#16A34A;}
+.badge-pill.orange{background:#FEF3C7;color:#D97706;}
+.badge-pill.red{background:#FEE2E2;color:#DC2626;}
+/* ── CHART BARS ── */
+.chart-area{background:#fff;border:1px solid var(--gray2);border-radius:8px;padding:14px;margin-top:12px;}
+.chart-label{font-size:11px;font-weight:600;color:var(--text2);margin-bottom:10px;}
+.chart-bars{display:flex;align-items:flex-end;gap:8px;height:80px;}
+.bar{flex:1;border-radius:4px 4px 0 0;min-height:8px;}
+.bar.b1{background:var(--blue);height:65%;}
+.bar.b2{background:var(--blue);height:80%;}
+.bar.b3{background:var(--blue);height:55%;}
+.bar.b4{background:var(--blue);height:90%;}
+.bar.b5{background:var(--blue);height:70%;}
+.bar.b6{background:var(--blue);height:85%;}
+.bar.b7{background:var(--accent);height:95%;}
+.chart-months{display:flex;gap:8px;margin-top:6px;}
+.chart-months span{flex:1;text-align:center;font-size:9px;color:var(--text3);}
+/* ── POS ── */
+.pos-layout{display:grid;grid-template-columns:1fr 1fr;gap:0;height:100%;}
+.pos-left{padding:14px;border-right:1px solid var(--gray2);}
+.pos-right{padding:14px;background:#fff;}
+.pos-search{background:#F5F6FA;border:1px solid var(--gray2);border-radius:6px;
+  padding:6px 12px;font-size:11px;color:var(--text3);width:100%;margin-bottom:10px;}
+.pos-product{display:flex;align-items:center;gap:8px;padding:6px;
+  border-radius:6px;cursor:pointer;border:1px solid var(--gray2);background:#fff;margin-bottom:6px;}
+.pos-product .pp-name{font-size:11px;font-weight:600;color:var(--text);}
+.pos-product .pp-price{font-size:10px;color:var(--blue);font-weight:700;}
+.pos-product .pp-icon{width:28px;height:28px;border-radius:6px;background:var(--blue-light);
+  display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;}
+.invoice-header{font-size:13px;font-weight:700;color:var(--text);
+  border-bottom:1px solid var(--gray2);padding-bottom:8px;margin-bottom:10px;}
+.invoice-row{display:flex;justify-content:space-between;align-items:center;
+  padding:5px 0;border-bottom:1px solid var(--gray);font-size:11px;}
+.invoice-total-box{background:var(--blue);border-radius:8px;padding:10px 14px;margin-top:10px;}
+.invoice-total-box .total-label{font-size:10px;color:rgba(255,255,255,.7);}
+.invoice-total-box .total-val{font-size:22px;font-weight:800;color:#fff;}
+.pos-btns{display:flex;gap:6px;margin-top:10px;}
+.pos-btn{flex:1;padding:8px;border-radius:6px;font-size:11px;font-weight:700;
+  text-align:center;cursor:pointer;}
+.pos-btn.primary{background:var(--blue);color:#fff;}
+.pos-btn.outline{background:#fff;border:1px solid var(--blue);color:var(--blue);}
+.pos-btn.gray{background:var(--gray);border:1px solid var(--gray2);color:var(--text2);}
+</style>
+<style>
+/* ── FLOW DIAGRAM ── */
+.flow-step{display:flex;flex-direction:column;align-items:center;gap:8px;}
+.flow-box{background:#fff;border:2px solid var(--blue);border-radius:12px;padding:16px 28px;
+  text-align:center;min-width:160px;}
+.flow-box .flow-icon{font-size:28px;margin-bottom:8px;}
+.flow-box h4{font-size:14px;font-weight:700;color:var(--blue);}
+.flow-box p{font-size:11px;color:var(--text2);margin-top:4px;}
+.flow-arrow{font-size:24px;color:var(--blue-mid);}
+.flow-row{display:flex;align-items:center;justify-content:center;gap:16px;}
+.flow-arrow-h{font-size:24px;color:var(--blue-mid);}
+/* ── TECH STACK ── */
+.tech-card{background:#fff;border:1px solid var(--gray2);border-radius:12px;padding:20px;
+  display:flex;align-items:center;gap:16px;box-shadow:0 2px 10px rgba(0,0,0,.05);}
+.tech-icon{width:52px;height:52px;border-radius:12px;background:var(--blue-light);
+  display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;}
+.tech-label{font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--text3);}
+.tech-val{font-size:16px;font-weight:700;color:var(--text);}
+/* ── THANK YOU ── */
+.thankyou{background:linear-gradient(135deg,#003d7a 0%,#0066CC 50%,#00A3E0 100%);
+  min-height:720px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:60px;position:relative;overflow:hidden;}
+.thankyou::before{content:'';position:absolute;top:-100px;left:-100px;width:400px;height:400px;
+  border-radius:50%;background:rgba(255,255,255,.04);}
+.thankyou::after{content:'';position:absolute;bottom:-80px;right:-80px;width:320px;height:320px;
+  border-radius:50%;background:rgba(255,255,255,.04);}
+.thankyou h1{font-size:64px;font-weight:800;color:#fff;margin-bottom:16px;}
+.thankyou h1 span{color:#7DD3FC;}
+.thankyou p{font-size:18px;color:rgba(255,255,255,.75);margin-bottom:48px;}
+.contact-cards{display:flex;gap:20px;justify-content:center;}
+.contact-card{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);
+  border-radius:12px;padding:20px 32px;color:#fff;}
+.contact-card .cc-label{font-size:11px;opacity:.6;margin-bottom:6px;text-transform:uppercase;letter-spacing:1px;}
+.contact-card .cc-val{font-size:15px;font-weight:600;}
+/* ── PRINT / PDF ── */
+@media print{
+  body{background:#fff;}
+  .slide{margin:0;border-radius:0;box-shadow:none;page-break-after:always;width:100%;}
+  @page{size:A4 landscape;margin:0;}
+}
+/* ── OVERVIEW ── */
+.overview-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start;}
+.overview-problem{background:var(--gray);border-radius:12px;padding:24px;}
+.overview-problem h3{font-size:15px;font-weight:700;color:var(--text);margin-bottom:16px;}
+.prob-item{display:flex;align-items:flex-start;gap:10px;margin-bottom:12px;}
+.prob-dot{width:8px;height:8px;border-radius:50%;background:var(--red);margin-top:5px;flex-shrink:0;}
+.prob-item p{font-size:13px;color:var(--text2);line-height:1.5;}
+.sol-item{display:flex;align-items:flex-start;gap:10px;margin-bottom:12px;}
+.sol-dot{width:8px;height:8px;border-radius:50%;background:var(--green);margin-top:5px;flex-shrink:0;}
+.workflow-steps{display:flex;gap:0;margin-top:24px;}
+.wf-step{flex:1;text-align:center;padding:16px;background:var(--blue);color:#fff;font-size:12px;font-weight:700;}
+.wf-step:first-child{border-radius:8px 0 0 8px;}
+.wf-step:last-child{border-radius:0 8px 8px 0;}
+.wf-step:nth-child(even){background:var(--blue-dark);}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════ PAGE 1 — COVER -->
+<div class="slide">
+  <div class="cover">
+    <div class="badge">📦 Business Software Proposal</div>
+    <h1>Simple <span>Shop Management</span><br>System</h1>
+    <p class="subtitle">A modern offline desktop application designed for retail shops,<br>general stores, medical stores, and mini markets.</p>
+    <div class="tags">
+      <div class="tag"><span class="dot"></span>Windows Desktop Application</div>
+      <div class="tag"><span class="dot"></span>SQLite Offline Database</div>
+      <div class="tag"><span class="dot"></span>No Internet Required</div>
+      <div class="tag"><span class="dot"></span>Fast &amp; Reliable</div>
+    </div>
+    <div class="prepared">
+      <strong>Prepared Exclusively For Our Valued Client</strong>
+      Proposal Document · Version 1.0 · July 2026
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ PAGE 2 — OVERVIEW -->
+<div class="slide content-slide">
+  <div class="slide-header"><span class="brand">Simple Shop Management System</span><span class="pg">02 / 12</span></div>
+  <div class="slide-body">
+    <div class="section-label">Introduction</div>
+    <div class="slide-title">Project Overview</div>
+    <div class="divider"></div>
+    <div class="overview-grid">
+      <div>
+        <div class="overview-problem">
+          <h3>❌ Business Problems Solved</h3>
+          <div class="prob-item"><div class="prob-dot"></div><p>Manual stock tracking leads to inventory errors and lost products.</p></div>
+          <div class="prob-item"><div class="prob-dot"></div><p>No clear picture of daily sales, expenses, or profit margin.</p></div>
+          <div class="prob-item"><div class="prob-dot"></div><p>Slow billing process and no printed receipts for customers.</p></div>
+          <div class="prob-item"><div class="prob-dot"></div><p>Inability to generate management reports for informed decisions.</p></div>
+          <div class="prob-item"><div class="prob-dot"></div><p>Dependency on internet-based software that requires ongoing fees.</p></div>
+        </div>
+        <div style="margin-top:16px;" class="overview-problem" style="background:#F0FDF4;border:1px solid #BBF7D0;">
+          <h3>✅ Our Solution</h3>
+          <div class="sol-item"><div class="sol-dot"></div><p>Complete inventory management with real-time stock tracking.</p></div>
+          <div class="sol-item"><div class="sol-dot"></div><p>Professional POS system with instant receipt printing.</p></div>
+          <div class="sol-item"><div class="sol-dot"></div><p>Daily sales, expense &amp; profit reports — exportable to PDF &amp; Excel.</p></div>
+          <div class="sol-item"><div class="sol-dot"></div><p>100% offline — no subscription fee, no internet dependency.</p></div>
+        </div>
+      </div>
+      <div>
+        <div class="cards-grid cards-2">
+          <div class="card white"><div class="card-icon" style="background:#EDE9FE;font-size:20px;">🏪</div><h3>Target Users</h3><p>General Stores, Medical Shops, Grocery Stores, Mini Markets, Retail Outlets</p></div>
+          <div class="card white"><div class="card-icon" style="background:#DCFCE7;font-size:20px;">⚡</div><h3>Performance</h3><p>Instant load times, smooth operation on any standard Windows PC or laptop.</p></div>
+          <div class="card white"><div class="card-icon" style="background:#FEF3C7;font-size:20px;">💾</div><h3>Offline First</h3><p>SQLite local database — all data stays on your machine, always accessible.</p></div>
+          <div class="card white"><div class="card-icon" style="background:#FEE2E2;font-size:20px;">📊</div><h3>Smart Reports</h3><p>Automated daily, monthly &amp; custom date-range reports at one click.</p></div>
+        </div>
+        <div class="workflow-steps" style="margin-top:20px;">
+          <div class="wf-step">📦 Inventory</div>
+          <div class="wf-step">🛒 Sales POS</div>
+          <div class="wf-step">💰 Expenses</div>
+          <div class="wf-step">📈 Reports</div>
+          <div class="wf-step">✅ Growth</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ PAGE 3 — FEATURES -->
+<div class="slide content-slide">
+  <div class="slide-header"><span class="brand">Simple Shop Management System</span><span class="pg">03 / 12</span></div>
+  <div class="slide-body">
+    <div class="section-label">Core Modules</div>
+    <div class="slide-title">Application Features</div>
+    <div class="divider"></div>
+    <div class="cards-grid cards-4" style="margin-bottom:20px;">
+      <div class="card white">
+        <div class="card-icon" style="background:#EFF6FF;font-size:22px;">📊</div>
+        <h3>Dashboard</h3>
+        <p>Live overview of sales, expenses, stock levels, and net profit at a glance.</p>
+      </div>
+      <div class="card white">
+        <div class="card-icon" style="background:#F0FDF4;font-size:22px;">📦</div>
+        <h3>Inventory</h3>
+        <p>Add, edit, and manage products with cost price, sale price, quantity, and categories.</p>
+      </div>
+      <div class="card white">
+        <div class="card-icon" style="background:#FEF9C3;font-size:22px;">🛒</div>
+        <h3>Sales / POS</h3>
+        <p>Fast point-of-sale with product search, quantity, invoice total, and receipt printing.</p>
+      </div>
+      <div class="card white">
+        <div class="card-icon" style="background:#FFF7ED;font-size:22px;">💸</div>
+        <h3>Expenses</h3>
+        <p>Record and track daily business expenses with category, date, and notes.</p>
+      </div>
+    </div>
+    <div class="cards-grid cards-4">
+      <div class="card white">
+        <div class="card-icon" style="background:#EDE9FE;font-size:22px;">📈</div>
+        <h3>Reports</h3>
+        <p>Sales, inventory, expense &amp; profit reports with date filters, PDF and Excel export.</p>
+      </div>
+      <div class="card white">
+        <div class="card-icon" style="background:#FEE2E2;font-size:22px;">💾</div>
+        <h3>Offline Database</h3>
+        <p>SQLite embedded database — zero configuration, zero monthly cost, always available.</p>
+      </div>
+      <div class="card white">
+        <div class="card-icon" style="background:#ECFEFF;font-size:22px;">⚡</div>
+        <h3>Fast Performance</h3>
+        <p>Lightweight application with instant startup and smooth operation on modest hardware.</p>
+      </div>
+      <div class="card white">
+        <div class="card-icon" style="background:#F0FDF4;font-size:22px;">🖱️</div>
+        <h3>Easy to Use</h3>
+        <p>Familiar Windows interface — no training required. Any staff member can operate it.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ PAGE 4 — DASHBOARD MOCKUP -->
+<div class="slide content-slide">
+  <div class="slide-header"><span class="brand">Simple Shop Management System</span><span class="pg">04 / 12</span></div>
+  <div class="slide-body">
+    <div class="section-label">UI Mockup</div>
+    <div class="slide-title">Dashboard Screen</div>
+    <div class="divider"></div>
+    <div class="desktop-window">
+      <div class="win-titlebar">
+        <span class="win-btn red"></span><span class="win-btn yellow"></span><span class="win-btn green"></span>
+        <span>Simple Shop Management System — Dashboard</span>
+      </div>
+      <div class="win-body">
+        <div class="win-sidebar">
+          <div class="logo-area"><div class="app-name">ShopManager</div><div class="app-sub">v1.0 Professional</div></div>
+          <div class="nav-item active"><span class="ni">📊</span> Dashboard</div>
+          <div class="nav-item"><span class="ni">📦</span> Inventory</div>
+          <div class="nav-item"><span class="ni">🛒</span> Sales / POS</div>
+          <div class="nav-item"><span class="ni">💸</span> Expenses</div>
+          <div class="nav-item"><span class="ni">📈</span> Reports</div>
+          <div class="nav-item"><span class="ni">⚙️</span> Settings</div>
+        </div>
+        <div class="win-main">
+          <div class="win-toolbar">
+            <span style="font-size:13px;font-weight:700;color:#1a1a2e;">Dashboard Overview</span>
+            <span style="margin-left:auto;font-size:11px;color:#8A94A6;">Thursday, July 3, 2026</span>
+            <div class="toolbar-btn" style="margin-left:12px;">🔄 Refresh</div>
+          </div>
+          <div class="win-content">
+            <div class="stat-cards">
+              <div class="stat-card"><div class="lbl">Total Products</div><div class="val" style="color:#0066CC;">1,248</div><div class="chg">📦 In Stock</div></div>
+              <div class="stat-card"><div class="lbl">Today's Sales</div><div class="val" style="color:#22C55E;">Rs. 24,500</div><div class="chg">↑ +12% vs yesterday</div></div>
+              <div class="stat-card"><div class="lbl">Today's Expenses</div><div class="val" style="color:#EF4444;">Rs. 3,200</div><div class="chg" style="color:#EF4444;">↑ +5% vs yesterday</div></div>
+              <div class="stat-card"><div class="lbl">Net Profit</div><div class="val" style="color:#8B5CF6;">Rs. 21,300</div><div class="chg">↑ +15% vs yesterday</div></div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+              <div class="chart-area">
+                <div class="chart-label">📊 Weekly Sales Performance (Rs.)</div>
+                <div class="chart-bars">
+                  <div class="bar b1"></div><div class="bar b2"></div><div class="bar b3"></div>
+                  <div class="bar b4"></div><div class="bar b5"></div><div class="bar b6"></div><div class="bar b7"></div>
+                </div>
+                <div class="chart-months"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+              </div>
+              <div style="background:#fff;border:1px solid var(--gray2);border-radius:8px;padding:14px;">
+                <div class="chart-label">🧾 Recent Sales</div>
+                <table class="data-table">
+                  <tr><th>Invoice</th><th>Amount</th><th>Status</th></tr>
+                  <tr><td>#INV-0091</td><td>Rs. 1,250</td><td><span class="badge-pill green">Paid</span></td></tr>
+                  <tr><td>#INV-0090</td><td>Rs. 3,800</td><td><span class="badge-pill green">Paid</span></td></tr>
+                  <tr><td>#INV-0089</td><td>Rs. 720</td><td><span class="badge-pill green">Paid</span></td></tr>
+                  <tr><td>#INV-0088</td><td>Rs. 5,100</td><td><span class="badge-pill green">Paid</span></td></tr>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ PAGE 5 — INVENTORY -->
+<div class="slide content-slide">
+  <div class="slide-header"><span class="brand">Simple Shop Management System</span><span class="pg">05 / 12</span></div>
+  <div class="slide-body">
+    <div class="section-label">UI Mockup</div>
+    <div class="slide-title">Inventory Management Screen</div>
+    <div class="divider"></div>
+    <div class="desktop-window">
+      <div class="win-titlebar">
+        <span class="win-btn red"></span><span class="win-btn yellow"></span><span class="win-btn green"></span>
+        <span>Simple Shop Management System — Inventory</span>
+      </div>
+      <div class="win-body">
+        <div class="win-sidebar">
+          <div class="logo-area"><div class="app-name">ShopManager</div><div class="app-sub">v1.0 Professional</div></div>
+          <div class="nav-item"><span class="ni">📊</span> Dashboard</div>
+          <div class="nav-item active"><span class="ni">📦</span> Inventory</div>
+          <div class="nav-item"><span class="ni">🛒</span> Sales / POS</div>
+          <div class="nav-item"><span class="ni">💸</span> Expenses</div>
+          <div class="nav-item"><span class="ni">📈</span> Reports</div>
+          <div class="nav-item"><span class="ni">⚙️</span> Settings</div>
+        </div>
+        <div class="win-main">
+          <div class="win-toolbar">
+            <span style="font-size:13px;font-weight:700;color:#1a1a2e;">📦 Product Inventory</span>
+            <div style="margin-left:auto;display:flex;gap:8px;align-items:center;">
+              <input style="border:1px solid #E9ECF2;border-radius:6px;padding:5px 12px;font-size:11px;width:200px;" placeholder="🔍 Search product...">
+              <div class="toolbar-btn">+ Add Product</div>
+              <div class="toolbar-btn ghost">📥 Import</div>
+              <div class="toolbar-btn ghost">📤 Export</div>
+            </div>
+          </div>
+          <div class="win-content" style="padding:16px;">
+            <div style="display:flex;gap:12px;margin-bottom:14px;">
+              <div style="background:#fff;border:1px solid var(--gray2);border-radius:8px;padding:10px 18px;text-align:center;min-width:100px;"><div style="font-size:18px;font-weight:800;color:#0066CC;">1,248</div><div style="font-size:10px;color:#8A94A6;">Total Products</div></div>
+              <div style="background:#fff;border:1px solid var(--gray2);border-radius:8px;padding:10px 18px;text-align:center;min-width:100px;"><div style="font-size:18px;font-weight:800;color:#22C55E;">1,190</div><div style="font-size:10px;color:#8A94A6;">In Stock</div></div>
+              <div style="background:#fff;border:1px solid var(--gray2);border-radius:8px;padding:10px 18px;text-align:center;min-width:100px;"><div style="font-size:18px;font-weight:800;color:#F59E0B;">42</div><div style="font-size:10px;color:#8A94A6;">Low Stock</div></div>
+              <div style="background:#fff;border:1px solid var(--gray2);border-radius:8px;padding:10px 18px;text-align:center;min-width:100px;"><div style="font-size:18px;font-weight:800;color:#EF4444;">16</div><div style="font-size:10px;color:#8A94A6;">Out of Stock</div></div>
+            </div>
+            <div style="background:#fff;border-radius:8px;border:1px solid var(--gray2);">
+              <table class="data-table" style="font-size:11px;">
+                <thead><tr><th>Product Code</th><th>Product Name</th><th>Category</th><th>Cost Price</th><th>Sale Price</th><th>Quantity</th><th>Status</th><th>Actions</th></tr></thead>
+                <tbody>
+                  <tr><td><span style="font-family:monospace;background:#F5F6FA;padding:2px 6px;border-radius:4px;font-size:10px;">PRD-0001</span></td><td>Panadol Extra 500mg</td><td>Medicine</td><td>Rs. 45</td><td>Rs. 60</td><td>320</td><td><span class="badge-pill green">In Stock</span></td><td><span style="cursor:pointer;color:#0066CC;font-size:11px;margin-right:8px;">✏️ Edit</span><span style="cursor:pointer;color:#EF4444;font-size:11px;">🗑 Delete</span></td></tr>
+                  <tr><td><span style="font-family:monospace;background:#F5F6FA;padding:2px 6px;border-radius:4px;font-size:10px;">PRD-0002</span></td><td>Surf Excel 1kg</td><td>Household</td><td>Rs. 180</td><td>Rs. 220</td><td>85</td><td><span class="badge-pill green">In Stock</span></td><td><span style="cursor:pointer;color:#0066CC;font-size:11px;margin-right:8px;">✏️ Edit</span><span style="cursor:pointer;color:#EF4444;font-size:11px;">🗑 Delete</span></td></tr>
+                  <tr><td><span style="font-family:monospace;background:#F5F6FA;padding:2px 6px;border-radius:4px;font-size:10px;">PRD-0003</span></td><td>Basmati Rice 5kg</td><td>Grocery</td><td>Rs. 850</td><td>Rs. 1,050</td><td>12</td><td><span class="badge-pill orange">Low Stock</span></td><td><span style="cursor:pointer;color:#0066CC;font-size:11px;margin-right:8px;">✏️ Edit</span><span style="cursor:pointer;color:#EF4444;font-size:11px;">🗑 Delete</span></td></tr>
+                  <tr><td><span style="font-family:monospace;background:#F5F6FA;padding:2px 6px;border-radius:4px;font-size:10px;">PRD-0004</span></td><td>Sprite 1.5L Bottle</td><td>Beverages</td><td>Rs. 95</td><td>Rs. 130</td><td>0</td><td><span class="badge-pill red">Out of Stock</span></td><td><span style="cursor:pointer;color:#0066CC;font-size:11px;margin-right:8px;">✏️ Edit</span><span style="cursor:pointer;color:#EF4444;font-size:11px;">🗑 Delete</span></td></tr>
+                  <tr><td><span style="font-family:monospace;background:#F5F6FA;padding:2px 6px;border-radius:4px;font-size:10px;">PRD-0005</span></td><td>Colgate Toothpaste 100g</td><td>Personal Care</td><td>Rs. 75</td><td>Rs. 100</td><td>200</td><td><span class="badge-pill green">In Stock</span></td><td><span style="cursor:pointer;color:#0066CC;font-size:11px;margin-right:8px;">✏️ Edit</span><span style="cursor:pointer;color:#EF4444;font-size:11px;">🗑 Delete</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ PAGE 6 — POS -->
+<div class="slide content-slide">
+  <div class="slide-header"><span class="brand">Simple Shop Management System</span><span class="pg">06 / 12</span></div>
+  <div class="slide-body">
+    <div class="section-label">UI Mockup</div>
+    <div class="slide-title">Sales — Point of Sale (POS) Screen</div>
+    <div class="divider"></div>
+    <div class="desktop-window">
+      <div class="win-titlebar">
+        <span class="win-btn red"></span><span class="win-btn yellow"></span><span class="win-btn green"></span>
+        <span>Simple Shop Management System — Sales / POS</span>
+      </div>
+      <div class="win-body">
+        <div class="win-sidebar">
+          <div class="logo-area"><div class="app-name">ShopManager</div><div class="app-sub">v1.0 Professional</div></div>
+          <div class="nav-item"><span class="ni">📊</span> Dashboard</div>
+          <div class="nav-item"><span class="ni">📦</span> Inventory</div>
+          <div class="nav-item active"><span class="ni">🛒</span> Sales / POS</div>
+          <div class="nav-item"><span class="ni">💸</span> Expenses</div>
+          <div class="nav-item"><span class="ni">📈</span> Reports</div>
+          <div class="nav-item"><span class="ni">⚙️</span> Settings</div>
+        </div>
+        <div class="win-main">
+          <div class="win-toolbar">
+            <span style="font-size:13px;font-weight:700;color:#1a1a2e;">🛒 New Sale — Invoice #INV-0092</span>
+            <div style="margin-left:auto;display:flex;gap:8px;">
+              <div class="toolbar-btn ghost">📋 Sale History</div>
+              <div class="toolbar-btn">+ New Sale</div>
+            </div>
+          </div>
+          <div class="win-content" style="padding:0;">
+            <div class="pos-layout" style="height:100%;">
+              <div class="pos-left" style="background:var(--gray);">
+                <div style="font-size:11px;font-weight:700;color:var(--text);margin-bottom:8px;">🔍 Product Search</div>
+                <input class="pos-search" placeholder="Search by name or code...">
+                <div style="font-size:10px;font-weight:600;color:var(--text3);margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px;">Quick Select</div>
+                <div class="pos-product"><div class="pos-icon" style="width:28px;height:28px;border-radius:6px;background:var(--blue-light);display:flex;align-items:center;justify-content:center;font-size:12px;">💊</div><div style="flex:1"><div class="pp-name">Panadol Extra 500mg</div><div class="pp-price">Rs. 60 / unit</div></div><div style="font-size:10px;color:var(--text3);">320 left</div></div>
+                <div class="pos-product"><div class="pos-icon" style="width:28px;height:28px;border-radius:6px;background:#FEF3C7;display:flex;align-items:center;justify-content:center;font-size:12px;">🧴</div><div style="flex:1"><div class="pp-name">Surf Excel 1kg</div><div class="pp-price">Rs. 220 / unit</div></div><div style="font-size:10px;color:var(--text3);">85 left</div></div>
+                <div class="pos-product"><div class="pos-icon" style="width:28px;height:28px;border-radius:6px;background:#DCFCE7;display:flex;align-items:center;justify-content:center;font-size:12px;">🌾</div><div style="flex:1"><div class="pp-name">Basmati Rice 5kg</div><div class="pp-price">Rs. 1,050 / bag</div></div><div style="font-size:10px;color:var(--text3);">12 left</div></div>
+                <div class="pos-product"><div class="pos-icon" style="width:28px;height:28px;border-radius:6px;background:#EDE9FE;display:flex;align-items:center;justify-content:center;font-size:12px;">🥤</div><div style="flex:1"><div class="pp-name">Colgate Toothpaste</div><div class="pp-price">Rs. 100 / unit</div></div><div style="font-size:10px;color:var(--text3);">200 left</div></div>
+              </div>
+              <div class="pos-right">
+                <div class="invoice-header">🧾 Current Invoice — #INV-0092</div>
+                <table class="data-table" style="font-size:11px;margin-bottom:8px;">
+                  <thead><tr><th>Item</th><th>Qty</th><th>Price</th><th>Total</th></tr></thead>
+                  <tbody>
+                    <tr><td>Panadol Extra 500mg</td><td>3</td><td>Rs. 60</td><td>Rs. 180</td></tr>
+                    <tr><td>Surf Excel 1kg</td><td>2</td><td>Rs. 220</td><td>Rs. 440</td></tr>
+                    <tr><td>Colgate Toothpaste</td><td>1</td><td>Rs. 100</td><td>Rs. 100</td></tr>
+                  </tbody>
+                </table>
+                <div style="display:flex;justify-content:space-between;font-size:11px;padding:4px 0;"><span style="color:var(--text2);">Subtotal</span><span style="font-weight:600;">Rs. 720</span></div>
+                <div style="display:flex;justify-content:space-between;font-size:11px;padding:4px 0;"><span style="color:var(--text2);">Discount</span><span style="font-weight:600;color:var(--green);">— Rs. 20</span></div>
+                <div class="invoice-total-box"><div class="total-label">Grand Total</div><div class="total-val">Rs. 700</div></div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;">
+                  <div><div style="font-size:10px;color:var(--text3);margin-bottom:3px;">Cash Received</div><input style="border:1px solid var(--gray2);border-radius:6px;padding:5px 10px;font-size:13px;font-weight:700;width:100%;" value="Rs. 1,000"></div>
+                  <div><div style="font-size:10px;color:var(--text3);margin-bottom:3px;">Balance Return</div><div style="background:#DCFCE7;border-radius:6px;padding:5px 10px;font-size:13px;font-weight:700;color:#16A34A;">Rs. 300</div></div>
+                </div>
+                <div class="pos-btns" style="margin-top:8px;">
+                  <div class="pos-btn primary">💾 Save Sale</div>
+                  <div class="pos-btn outline">🖨 Print Receipt</div>
+                  <div class="pos-btn gray">🔄 New Sale</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ PAGE 7 — EXPENSES -->
+<div class="slide content-slide">
+  <div class="slide-header"><span class="brand">Simple Shop Management System</span><span class="pg">07 / 12</span></div>
+  <div class="slide-body">
+    <div class="section-label">UI Mockup</div>
+    <div class="slide-title">Expense Management Screen</div>
+    <div class="divider"></div>
+    <div class="desktop-window">
+      <div class="win-titlebar">
+        <span class="win-btn red"></span><span class="win-btn yellow"></span><span class="win-btn green"></span>
+        <span>Simple Shop Management System — Expenses</span>
+      </div>
+      <div class="win-body">
+        <div class="win-sidebar">
+          <div class="logo-area"><div class="app-name">ShopManager</div><div class="app-sub">v1.0 Professional</div></div>
+          <div class="nav-item"><span class="ni">📊</span> Dashboard</div>
+          <div class="nav-item"><span class="ni">📦</span> Inventory</div>
+          <div class="nav-item"><span class="ni">🛒</span> Sales / POS</div>
+          <div class="nav-item active"><span class="ni">💸</span> Expenses</div>
+          <div class="nav-item"><span class="ni">📈</span> Reports</div>
+          <div class="nav-item"><span class="ni">⚙️</span> Settings</div>
+        </div>
+        <div class="win-main">
+          <div class="win-toolbar">
+            <span style="font-size:13px;font-weight:700;color:#1a1a2e;">💸 Expense Management</span>
+            <div style="margin-left:auto;display:flex;gap:8px;">
+              <div class="toolbar-btn">+ Add Expense</div>
+              <div class="toolbar-btn ghost">📤 Export</div>
+            </div>
+          </div>
+          <div class="win-content" style="padding:16px;">
+            <div style="display:grid;grid-template-columns:340px 1fr;gap:16px;">
+              <div>
+                <div style="background:#fff;border:1px solid var(--gray2);border-radius:10px;padding:18px;">
+                  <div style="font-size:13px;font-weight:700;color:var(--text);margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid var(--gray2);">➕ Add New Expense</div>
+                  <div style="margin-bottom:12px;"><div style="font-size:10px;font-weight:600;color:var(--text3);margin-bottom:4px;text-transform:uppercase;">Date</div><input style="border:1px solid var(--gray2);border-radius:6px;padding:7px 10px;font-size:12px;width:100%;" value="2026-07-03"></div>
+                  <div style="margin-bottom:12px;"><div style="font-size:10px;font-weight:600;color:var(--text3);margin-bottom:4px;text-transform:uppercase;">Expense Name</div><input style="border:1px solid var(--gray2);border-radius:6px;padding:7px 10px;font-size:12px;width:100%;" placeholder="e.g. Shop Rent"></div>
+                  <div style="margin-bottom:12px;"><div style="font-size:10px;font-weight:600;color:var(--text3);margin-bottom:4px;text-transform:uppercase;">Category</div><select style="border:1px solid var(--gray2);border-radius:6px;padding:7px 10px;font-size:12px;width:100%;"><option>Utilities</option><option>Rent</option><option>Salary</option><option>Supplies</option></select></div>
+                  <div style="margin-bottom:12px;"><div style="font-size:10px;font-weight:600;color:var(--text3);margin-bottom:4px;text-transform:uppercase;">Amount (Rs.)</div><input style="border:1px solid var(--gray2);border-radius:6px;padding:7px 10px;font-size:12px;width:100%;font-weight:700;" placeholder="0.00"></div>
+                  <div style="margin-bottom:16px;"><div style="font-size:10px;font-weight:600;color:var(--text3);margin-bottom:4px;text-transform:uppercase;">Notes</div><textarea style="border:1px solid var(--gray2);border-radius:6px;padding:7px 10px;font-size:12px;width:100%;height:60px;resize:none;" placeholder="Optional notes..."></textarea></div>
+                  <div style="display:flex;gap:8px;"><div class="pos-btn primary" style="flex:1;">💾 Save</div><div class="pos-btn gray" style="flex:1;">✖ Cancel</div></div>
+                </div>
+              </div>
+              <div>
+                <div style="display:flex;gap:10px;margin-bottom:12px;">
+                  <div style="background:#fff;border:1px solid var(--gray2);border-radius:8px;padding:10px 16px;text-align:center;flex:1;"><div style="font-size:16px;font-weight:800;color:#EF4444;">Rs. 3,200</div><div style="font-size:10px;color:#8A94A6;">Today</div></div>
+                  <div style="background:#fff;border:1px solid var(--gray2);border-radius:8px;padding:10px 16px;text-align:center;flex:1;"><div style="font-size:16px;font-weight:800;color:#F59E0B;">Rs. 18,500</div><div style="font-size:10px;color:#8A94A6;">This Week</div></div>
+                  <div style="background:#fff;border:1px solid var(--gray2);border-radius:8px;padding:10px 16px;text-align:center;flex:1;"><div style="font-size:16px;font-weight:800;color:#8B5CF6;">Rs. 72,000</div><div style="font-size:10px;color:#8A94A6;">This Month</div></div>
+                </div>
+                <div style="background:#fff;border-radius:8px;border:1px solid var(--gray2);">
+                  <table class="data-table" style="font-size:11px;">
+                    <thead><tr><th>Date</th><th>Expense Name</th><th>Category</th><th>Amount</th><th>Notes</th><th>Actions</th></tr></thead>
+                    <tbody>
+                      <tr><td>03 Jul 2026</td><td>Shop Electricity Bill</td><td>Utilities</td><td style="font-weight:700;color:#EF4444;">Rs. 1,800</td><td>Monthly bill</td><td><span style="color:#0066CC;font-size:11px;cursor:pointer;margin-right:6px;">✏️</span><span style="color:#EF4444;font-size:11px;cursor:pointer;">🗑</span></td></tr>
+                      <tr><td>03 Jul 2026</td><td>Staff Wages</td><td>Salary</td><td style="font-weight:700;color:#EF4444;">Rs. 1,000</td><td>Daily wages</td><td><span style="color:#0066CC;font-size:11px;cursor:pointer;margin-right:6px;">✏️</span><span style="color:#EF4444;font-size:11px;cursor:pointer;">🗑</span></td></tr>
+                      <tr><td>02 Jul 2026</td><td>Shop Cleaning Supplies</td><td>Supplies</td><td style="font-weight:700;color:#EF4444;">Rs. 400</td><td>—</td><td><span style="color:#0066CC;font-size:11px;cursor:pointer;margin-right:6px;">✏️</span><span style="color:#EF4444;font-size:11px;cursor:pointer;">🗑</span></td></tr>
+                      <tr><td>01 Jul 2026</td><td>Monthly Shop Rent</td><td>Rent</td><td style="font-weight:700;color:#EF4444;">Rs. 15,000</td><td>July 2026 rent</td><td><span style="color:#0066CC;font-size:11px;cursor:pointer;margin-right:6px;">✏️</span><span style="color:#EF4444;font-size:11px;cursor:pointer;">🗑</span></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ PAGE 8 — REPORTS -->
+<div class="slide content-slide">
+  <div class="slide-header"><span class="brand">Simple Shop Management System</span><span class="pg">08 / 12</span></div>
+  <div class="slide-body">
+    <div class="section-label">UI Mockup</div>
+    <div class="slide-title">Reports Dashboard Screen</div>
+    <div class="divider"></div>
+    <div class="desktop-window">
+      <div class="win-titlebar">
+        <span class="win-btn red"></span><span class="win-btn yellow"></span><span class="win-btn green"></span>
+        <span>Simple Shop Management System — Reports</span>
+      </div>
+      <div class="win-body">
+        <div class="win-sidebar">
+          <div class="logo-area"><div class="app-name">ShopManager</div><div class="app-sub">v1.0 Professional</div></div>
+          <div class="nav-item"><span class="ni">📊</span> Dashboard</div>
+          <div class="nav-item"><span class="ni">📦</span> Inventory</div>
+          <div class="nav-item"><span class="ni">🛒</span> Sales / POS</div>
+          <div class="nav-item"><span class="ni">💸</span> Expenses</div>
+          <div class="nav-item active"><span class="ni">📈</span> Reports</div>
+          <div class="nav-item"><span class="ni">⚙️</span> Settings</div>
+        </div>
+        <div class="win-main">
+          <div class="win-toolbar">
+            <span style="font-size:13px;font-weight:700;color:#1a1a2e;">📈 Business Reports</span>
+            <div style="margin-left:auto;display:flex;align-items:center;gap:8px;">
+              <span style="font-size:11px;color:var(--text3);">From:</span>
+              <input style="border:1px solid var(--gray2);border-radius:6px;padding:5px 8px;font-size:11px;width:110px;" value="2026-07-01">
+              <span style="font-size:11px;color:var(--text3);">To:</span>
+              <input style="border:1px solid var(--gray2);border-radius:6px;padding:5px 8px;font-size:11px;width:110px;" value="2026-07-03">
+              <div class="toolbar-btn">🔍 Generate</div>
+              <div class="toolbar-btn ghost">🖨 Print</div>
+              <div class="toolbar-btn ghost" style="background:#FEF3C7;border-color:#F59E0B;color:#D97706;">📄 PDF</div>
+              <div class="toolbar-btn ghost" style="background:#DCFCE7;border-color:#22C55E;color:#16A34A;">📊 Excel</div>
+            </div>
+          </div>
+          <div class="win-content" style="padding:14px;">
+            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px;">
+              <div style="background:#EFF6FF;border:1px solid #BFDBFE;border-radius:8px;padding:12px;text-align:center;"><div style="font-size:18px;font-weight:800;color:#0066CC;">Rs. 68,400</div><div style="font-size:10px;color:#3385D6;font-weight:600;">📦 Total Sales</div></div>
+              <div style="background:#DCFCE7;border:1px solid #BBF7D0;border-radius:8px;padding:12px;text-align:center;"><div style="font-size:18px;font-weight:800;color:#16A34A;">Rs. 22,100</div><div style="font-size:10px;color:#16A34A;font-weight:600;">💰 Gross Profit</div></div>
+              <div style="background:#FEE2E2;border:1px solid #FECACA;border-radius:8px;padding:12px;text-align:center;"><div style="font-size:18px;font-weight:800;color:#DC2626;">Rs. 5,800</div><div style="font-size:10px;color:#DC2626;font-weight:600;">💸 Total Expenses</div></div>
+              <div style="background:#EDE9FE;border:1px solid #DDD6FE;border-radius:8px;padding:12px;text-align:center;"><div style="font-size:18px;font-weight:800;color:#7C3AED;">Rs. 16,300</div><div style="font-size:10px;color:#7C3AED;font-weight:600;">📈 Net Profit</div></div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+              <div style="background:#fff;border-radius:8px;border:1px solid var(--gray2);padding:12px;">
+                <div style="font-size:11px;font-weight:700;margin-bottom:8px;color:var(--text);">📦 Sales Report</div>
+                <table class="data-table" style="font-size:11px;">
+                  <thead><tr><th>Date</th><th>Invoices</th><th>Amount</th></tr></thead>
+                  <tbody>
+                    <tr><td>03 Jul 2026</td><td>18</td><td style="font-weight:700;color:#0066CC;">Rs. 24,500</td></tr>
+                    <tr><td>02 Jul 2026</td><td>22</td><td style="font-weight:700;color:#0066CC;">Rs. 28,100</td></tr>
+                    <tr><td>01 Jul 2026</td><td>15</td><td style="font-weight:700;color:#0066CC;">Rs. 15,800</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div style="background:#fff;border-radius:8px;border:1px solid var(--gray2);padding:12px;">
+                <div style="font-size:11px;font-weight:700;margin-bottom:8px;color:var(--text);">💸 Expense Report</div>
+                <table class="data-table" style="font-size:11px;">
+                  <thead><tr><th>Category</th><th>Count</th><th>Total</th></tr></thead>
+                  <tbody>
+                    <tr><td>Rent</td><td>1</td><td style="font-weight:700;color:#EF4444;">Rs. 15,000</td></tr>
+                    <tr><td>Utilities</td><td>2</td><td style="font-weight:700;color:#EF4444;">Rs. 2,200</td></tr>
+                    <tr><td>Salary</td><td>3</td><td style="font-weight:700;color:#EF4444;">Rs. 3,000</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ PAGE 9 — WORKFLOW -->
+<div class="slide content-slide">
+  <div class="slide-header"><span class="brand">Simple Shop Management System</span><span class="pg">09 / 12</span></div>
+  <div class="slide-body">
+    <div class="section-label">Process Flow</div>
+    <div class="slide-title">Application Workflow</div>
+    <div class="divider"></div>
+    <p class="slide-desc">Every business action flows through a clean, logical sequence — from stocking inventory to generating profit reports.</p>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:0;margin-top:8px;">
+      <!-- Row 1 -->
+      <div style="display:flex;align-items:center;justify-content:center;gap:20px;width:100%;">
+        <div class="flow-box" style="flex:1;max-width:200px;">
+          <div class="flow-icon">📦</div>
+          <h4>Add Inventory</h4>
+          <p>Add products with prices, categories &amp; stock quantities</p>
+        </div>
+        <div class="flow-arrow-h">→</div>
+        <div class="flow-box" style="flex:1;max-width:200px;">
+          <div class="flow-icon">🔍</div>
+          <h4>Stock Ready</h4>
+          <p>Products appear instantly in POS search for billing</p>
+        </div>
+        <div class="flow-arrow-h">→</div>
+        <div class="flow-box" style="flex:1;max-width:200px;border-color:#22C55E;">
+          <div class="flow-icon">🛒</div>
+          <h4>Make a Sale</h4>
+          <p>Select items, set quantity, calculate total &amp; save invoice</p>
+        </div>
+        <div class="flow-arrow-h">→</div>
+        <div class="flow-box" style="flex:1;max-width:200px;border-color:#22C55E;">
+          <div class="flow-icon">🖨️</div>
+          <h4>Print Receipt</h4>
+          <p>Auto-generate and print customer receipt immediately</p>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:flex-end;padding-right:calc(50% - 110px);font-size:24px;color:var(--blue-mid);">↓</div>
+      <!-- Row 2 -->
+      <div style="display:flex;align-items:center;justify-content:center;gap:20px;width:100%;flex-direction:row-reverse;">
+        <div class="flow-box" style="flex:1;max-width:200px;border-color:#8B5CF6;">
+          <div class="flow-icon">📊</div>
+          <h4>Stock Updated</h4>
+          <p>Inventory quantity automatically decreases after each sale</p>
+        </div>
+        <div class="flow-arrow-h">←</div>
+        <div class="flow-box" style="flex:1;max-width:200px;border-color:#F59E0B;">
+          <div class="flow-icon">💸</div>
+          <h4>Log Expenses</h4>
+          <p>Record daily business expenses by category and amount</p>
+        </div>
+        <div class="flow-arrow-h">←</div>
+        <div class="flow-box" style="flex:1;max-width:200px;border-color:#F59E0B;">
+          <div class="flow-icon">📈</div>
+          <h4>View Reports</h4>
+          <p>Generate sales, expense &amp; profit reports by date range</p>
+        </div>
+        <div class="flow-arrow-h">←</div>
+        <div class="flow-box" style="flex:1;max-width:200px;border-color:#EF4444;">
+          <div class="flow-icon">📄</div>
+          <h4>Export &amp; Print</h4>
+          <p>Export to PDF or Excel, or print for physical filing</p>
+        </div>
+      </div>
+    </div>
+    <div style="background:var(--blue-light);border:1px solid #C5DAEF;border-radius:10px;padding:14px 24px;margin-top:24px;display:flex;align-items:center;gap:16px;">
+      <span style="font-size:24px;">💡</span>
+      <p style="font-size:13px;color:var(--text2);line-height:1.5;"><strong style="color:var(--blue);">Business Insight:</strong> The workflow is completely circular — every sale updates inventory, every expense reduces profit, and every report reflects the true state of your business in real time — all without needing an internet connection.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ PAGE 10 — TECH STACK -->
+<div class="slide content-slide">
+  <div class="slide-header"><span class="brand">Simple Shop Management System</span><span class="pg">10 / 12</span></div>
+  <div class="slide-body">
+    <div class="section-label">Technical Specifications</div>
+    <div class="slide-title">Technology Stack</div>
+    <div class="divider"></div>
+    <p class="slide-desc">Built on proven, lightweight technology — no subscriptions, no server costs, no complexity. Just reliable software that works.</p>
+    <div class="cards-grid cards-4" style="margin-bottom:20px;">
+      <div class="tech-card">
+        <div class="tech-icon">🖥️</div>
+        <div><div class="tech-label">Platform</div><div class="tech-val">Windows Desktop</div><div style="font-size:11px;color:var(--text3);margin-top:4px;">Compatible with Windows 10 &amp; 11</div></div>
+      </div>
+      <div class="tech-card">
+        <div class="tech-icon" style="background:#FEF3C7;">🗄️</div>
+        <div><div class="tech-label">Database</div><div class="tech-val">SQLite</div><div style="font-size:11px;color:var(--text3);margin-top:4px;">Embedded, zero-config local database</div></div>
+      </div>
+      <div class="tech-card">
+        <div class="tech-icon" style="background:#DCFCE7;">🌐</div>
+        <div><div class="tech-label">Internet</div><div class="tech-val">Not Required</div><div style="font-size:11px;color:var(--text3);margin-top:4px;">Fully offline — works anywhere, anytime</div></div>
+      </div>
+      <div class="tech-card">
+        <div class="tech-icon" style="background:#EDE9FE;">⚡</div>
+        <div><div class="tech-label">Performance</div><div class="tech-val">Ultra-Fast</div><div style="font-size:11px;color:var(--text3);margin-top:4px;">Instant startup, smooth UI on any PC</div></div>
+      </div>
+    </div>
+    <div class="cards-grid cards-4">
+      <div class="tech-card">
+        <div class="tech-icon" style="background:#FEE2E2;">🔒</div>
+        <div><div class="tech-label">Security</div><div class="tech-val">Local Database</div><div style="font-size:11px;color:var(--text3);margin-top:4px;">Data never leaves your machine</div></div>
+      </div>
+      <div class="tech-card">
+        <div class="tech-icon" style="background:#E0F2FE;">🖨️</div>
+        <div><div class="tech-label">Printing</div><div class="tech-val">Fully Supported</div><div style="font-size:11px;color:var(--text3);margin-top:4px;">Receipts, invoices &amp; reports printable</div></div>
+      </div>
+      <div class="tech-card">
+        <div class="tech-icon" style="background:#FEF3C7;">📄</div>
+        <div><div class="tech-label">PDF Reports</div><div class="tech-val">Supported</div><div style="font-size:11px;color:var(--text3);margin-top:4px;">Export any report to PDF format</div></div>
+      </div>
+      <div class="tech-card">
+        <div class="tech-icon" style="background:#DCFCE7;">📊</div>
+        <div><div class="tech-label">Excel Export</div><div class="tech-val">Supported</div><div style="font-size:11px;color:var(--text3);margin-top:4px;">Export data to .xlsx for analysis</div></div>
+      </div>
+    </div>
+    <div style="margin-top:24px;background:#1E2A3A;border-radius:12px;padding:20px 28px;display:flex;justify-content:space-between;align-items:center;">
+      <div style="color:rgba(255,255,255,.7);font-size:13px;">💡 <strong style="color:#fff;">Hardware Requirement:</strong> Any standard Windows laptop or PC — no special hardware needed.</div>
+      <div style="display:flex;gap:16px;">
+        <div style="text-align:center;"><div style="font-size:20px;font-weight:800;color:#7DD3FC;">2GB</div><div style="font-size:10px;color:rgba(255,255,255,.5);">Min RAM</div></div>
+        <div style="text-align:center;"><div style="font-size:20px;font-weight:800;color:#7DD3FC;">100MB</div><div style="font-size:10px;color:rgba(255,255,255,.5);">Disk Space</div></div>
+        <div style="text-align:center;"><div style="font-size:20px;font-weight:800;color:#7DD3FC;">Win 10+</div><div style="font-size:10px;color:rgba(255,255,255,.5);">OS Version</div></div>
+        <div style="text-align:center;"><div style="font-size:20px;font-weight:800;color:#86EFAC;">FREE</div><div style="font-size:10px;color:rgba(255,255,255,.5);">No Subscription</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ PAGE 11 — WHY CHOOSE US -->
+<div class="slide content-slide">
+  <div class="slide-header"><span class="brand">Simple Shop Management System</span><span class="pg">11 / 12</span></div>
+  <div class="slide-body">
+    <div class="section-label">Value Proposition</div>
+    <div class="slide-title">Why Choose This Software?</div>
+    <div class="divider"></div>
+    <div class="cards-grid cards-5" style="margin-bottom:16px;">
+      <div class="card white" style="border-top:3px solid #0066CC;">
+        <div class="card-icon" style="background:#EFF6FF;width:36px;height:36px;border-radius:8px;font-size:16px;">🖱️</div>
+        <h3 style="font-size:14px;">Simple Interface</h3>
+        <p style="font-size:12px;">Familiar Windows design means zero learning curve for any staff member.</p>
+      </div>
+      <div class="card white" style="border-top:3px solid #22C55E;">
+        <div class="card-icon" style="background:#DCFCE7;width:36px;height:36px;border-radius:8px;font-size:16px;">⚡</div>
+        <h3 style="font-size:14px;">Fast Performance</h3>
+        <p style="font-size:12px;">Opens in seconds, never lags — even with thousands of products.</p>
+      </div>
+      <div class="card white" style="border-top:3px solid #F59E0B;">
+        <div class="card-icon" style="background:#FEF3C7;width:36px;height:36px;border-radius:8px;font-size:16px;">📶</div>
+        <h3 style="font-size:14px;">Offline Working</h3>
+        <p style="font-size:12px;">Power cuts, no WiFi — doesn't matter. Your business keeps running.</p>
+      </div>
+      <div class="card white" style="border-top:3px solid #8B5CF6;">
+        <div class="card-icon" style="background:#EDE9FE;width:36px;height:36px;border-radius:8px;font-size:16px;">📈</div>
+        <h3 style="font-size:14px;">Professional Reports</h3>
+        <p style="font-size:12px;">PDF and Excel reports for any date range — shareable &amp; printable.</p>
+      </div>
+      <div class="card white" style="border-top:3px solid #EF4444;">
+        <div class="card-icon" style="background:#FEE2E2;width:36px;height:36px;border-radius:8px;font-size:16px;">📦</div>
+        <h3 style="font-size:14px;">Easy Inventory</h3>
+        <p style="font-size:12px;">Add, update &amp; track products with low-stock alerts built in.</p>
+      </div>
+    </div>
+    <div class="cards-grid cards-5">
+      <div class="card white" style="border-top:3px solid #00A3E0;">
+        <div class="card-icon" style="background:#E0F2FE;width:36px;height:36px;border-radius:8px;font-size:16px;">🛒</div>
+        <h3 style="font-size:14px;">Sales Tracking</h3>
+        <p style="font-size:12px;">Every sale logged automatically with invoice history &amp; receipts.</p>
+      </div>
+      <div class="card white" style="border-top:3px solid #F59E0B;">
+        <div class="card-icon" style="background:#FEF9C3;width:36px;height:36px;border-radius:8px;font-size:16px;">💸</div>
+        <h3 style="font-size:14px;">Expense Tracking</h3>
+        <p style="font-size:12px;">Record all daily costs &amp; see exactly where your money is going.</p>
+      </div>
+      <div class="card white" style="border-top:3px solid #22C55E;">
+        <div class="card-icon" style="background:#DCFCE7;width:36px;height:36px;border-radius:8px;font-size:16px;">📊</div>
+        <h3 style="font-size:14px;">Business Growth</h3>
+        <p style="font-size:12px;">Data-driven decisions from profit insights drive measurable growth.</p>
+      </div>
+      <div class="card white" style="border-top:3px solid #0066CC;">
+        <div class="card-icon" style="background:#EFF6FF;width:36px;height:36px;border-radius:8px;font-size:16px;">🎨</div>
+        <h3 style="font-size:14px;">Professional UI</h3>
+        <p style="font-size:12px;">Modern Windows 11 design — looks great in front of customers.</p>
+      </div>
+      <div class="card white" style="border-top:3px solid #8B5CF6;">
+        <div class="card-icon" style="background:#EDE9FE;width:36px;height:36px;border-radius:8px;font-size:16px;">🗄️</div>
+        <h3 style="font-size:14px;">Reliable SQLite</h3>
+        <p style="font-size:12px;">Used by millions of applications worldwide — rock solid &amp; trusted.</p>
+      </div>
+    </div>
+    <div style="margin-top:20px;background:linear-gradient(90deg,#0066CC,#00A3E0);border-radius:10px;padding:16px 28px;display:flex;align-items:center;justify-content:space-between;">
+      <div style="color:#fff;"><div style="font-size:18px;font-weight:800;">One-Time Investment. Lifetime Value.</div><div style="font-size:13px;opacity:.8;margin-top:4px;">No monthly fees. No subscription. No internet bills. Pay once — use forever.</div></div>
+      <div style="background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);border-radius:10px;padding:12px 28px;text-align:center;color:#fff;"><div style="font-size:11px;opacity:.7;text-transform:uppercase;letter-spacing:1px;">Investment</div><div style="font-size:26px;font-weight:800;">One-Time</div><div style="font-size:11px;opacity:.7;">No Hidden Costs</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ PAGE 12 — THANK YOU -->
+<div class="slide">
+  <div class="thankyou">
+    <div style="background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:50px;padding:8px 24px;font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.8);margin-bottom:32px;">Simple Shop Management System</div>
+    <h1>Thank <span>You</span></h1>
+    <p>We look forward to building this solution together and helping your business grow.</p>
+    <div style="background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:16px 40px;margin-bottom:48px;color:rgba(255,255,255,.85);font-size:15px;font-style:italic;">
+      "Questions, feedback, or ready to get started? We're here to help."
+    </div>
+    <div class="contact-cards">
+      <div class="contact-card">
+        <div class="cc-label">Questions &amp; Discussion</div>
+        <div class="cc-val">💬 Open for Discussion</div>
+      </div>
+      <div class="contact-card">
+        <div class="cc-label">Project Contact</div>
+        <div class="cc-val">📧 rizwan.ishangi@gmail.com</div>
+      </div>
+      <div class="contact-card">
+        <div class="cc-label">Phone / WhatsApp</div>
+        <div class="cc-val">📱 +92 346 799 1895</div>
+      </div>
+      <div class="contact-card">
+        <div class="cc-label">Document</div>
+        <div class="cc-val">📄 Proposal v1.0 · July 2026</div>
+      </div>
+    </div>
+    <div style="margin-top:56px;display:flex;gap:20px;justify-content:center;">
+      <div style="background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:8px;padding:10px 24px;color:#fff;font-size:13px;font-weight:600;">🖥️ Windows Desktop</div>
+      <div style="background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:8px;padding:10px 24px;color:#fff;font-size:13px;font-weight:600;">🗄️ SQLite Offline</div>
+      <div style="background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:8px;padding:10px 24px;color:#fff;font-size:13px;font-weight:600;">⚡ Fast &amp; Reliable</div>
+      <div style="background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:8px;padding:10px 24px;color:#fff;font-size:13px;font-weight:600;">📊 Professional Reports</div>
+    </div>
+  </div>
+</div>
+
+<!-- PDF Export Instructions -->
+<div style="width:1280px;margin:32px auto 48px;background:#fff;border-radius:12px;padding:24px 32px;border:2px dashed #0066CC;display:flex;align-items:center;gap:20px;box-shadow:0 4px 20px rgba(0,0,0,.08);">
+  <span style="font-size:32px;">🖨️</span>
+  <div>
+    <div style="font-size:15px;font-weight:700;color:#0066CC;margin-bottom:4px;">How to Export as PDF</div>
+    <div style="font-size:13px;color:#4A5568;line-height:1.6;">Open this file in <strong>Google Chrome</strong> or <strong>Microsoft Edge</strong> → Press <kbd style="background:#F5F6FA;border:1px solid #E9ECF2;padding:2px 8px;border-radius:4px;">Ctrl + P</kbd> → Set <strong>Destination</strong> to <em>"Save as PDF"</em> → Set <strong>Layout</strong> to <em>Landscape</em> → Disable headers/footers → Click <strong>Save</strong>. Each slide will become a full page in the PDF.</div>
+  </div>
+</div>
+
+</body>
+</html>

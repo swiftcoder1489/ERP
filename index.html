@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Client Proposals — Rizwan Ishangi</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --blue: #0056B3;
+  --accent: #00AEEF;
+  --dark: #0b1622;
+  --surface: #111d2e;
+  --border: rgba(255,255,255,.09);
+  --text-muted: rgba(255,255,255,.45);
+}
+
+html, body {
+  height: 100%;
+  font-family: 'Inter', sans-serif;
+  background: var(--dark);
+  color: #fff;
+  overflow: hidden;
+}
+
+/* ══════════════════════════════
+   TOP BAR
+══════════════════════════════ */
+.topbar {
+  height: 64px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  padding: 0 28px;
+  gap: 20px;
+  position: relative;
+  z-index: 10;
+  flex-shrink: 0;
+}
+
+.topbar .brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-right: auto;
+}
+
+.topbar .brand .logo {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, var(--blue), var(--accent));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.topbar .brand .brand-text {
+  font-size: 14px;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.2;
+}
+
+.topbar .brand .brand-sub {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+/* ══════════════════════════════
+   SWITCH BUTTONS
+══════════════════════════════ */
+.switcher {
+  display: flex;
+  align-items: center;
+  background: rgba(255,255,255,.06);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 5px;
+  gap: 4px;
+}
+
+.sw-btn {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 18px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: rgba(255,255,255,.5);
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .2s ease;
+  white-space: nowrap;
+  position: relative;
+}
+
+.sw-btn .sw-icon {
+  font-size: 16px;
+  line-height: 1;
+}
+
+.sw-btn .sw-label { line-height: 1.2; }
+.sw-btn .sw-label .sw-title { display: block; }
+.sw-btn .sw-label .sw-sub {
+  display: block;
+  font-size: 10px;
+  font-weight: 400;
+  color: rgba(255,255,255,.3);
+  margin-top: 1px;
+}
+
+.sw-btn:hover {
+  color: rgba(255,255,255,.75);
+  background: rgba(255,255,255,.06);
+}
+
+.sw-btn.active {
+  color: #fff;
+  background: linear-gradient(135deg, var(--blue), #0077d6);
+  box-shadow: 0 4px 16px rgba(0,86,179,.45);
+}
+
+.sw-btn.active .sw-label .sw-sub {
+  color: rgba(255,255,255,.6);
+}
+
+/* Active indicator dot */
+.sw-btn.active::after {
+  content: '';
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #7DD3FC;
+}
+
+/* ══════════════════════════════
+   TOPBAR RIGHT
+══════════════════════════════ */
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-left: 20px;
+}
+
+.topbar-right .meta {
+  font-size: 12px;
+  color: var(--text-muted);
+  text-align: right;
+  line-height: 1.5;
+}
+
+.topbar-right .open-btn {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(255,255,255,.07);
+  border: 1px solid rgba(255,255,255,.12);
+  color: rgba(255,255,255,.7);
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: 'Inter', sans-serif;
+  cursor: pointer;
+  transition: all .2s;
+  text-decoration: none;
+}
+
+.topbar-right .open-btn:hover {
+  background: rgba(255,255,255,.12);
+  color: #fff;
+}
+
+/* ══════════════════════════════
+   IFRAME WRAPPER
+══════════════════════════════ */
+.frame-wrapper {
+  width: 100%;
+  height: calc(100vh - 64px);
+  position: relative;
+  background: #0b1622;
+}
+
+iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+  transition: opacity .3s ease;
+}
+
+iframe.loading {
+  opacity: 0;
+}
+
+/* Loading overlay */
+.loader {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  background: var(--dark);
+  z-index: 5;
+  transition: opacity .3s ease;
+}
+
+.loader.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.spinner {
+  width: 36px;
+  height: 36px;
+  border: 3px solid rgba(255,255,255,.08);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin .7s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.loader p {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════ TOP BAR -->
+<div class="topbar">
+
+  <!-- Brand -->
+  <div class="brand">
+    <div class="logo">💼</div>
+    <div>
+      <div class="brand-text">Client Proposals</div>
+      <div class="brand-sub">Rizwan Ishangi · July 2026</div>
+    </div>
+  </div>
+
+  <!-- Switch Buttons -->
+  <div class="switcher">
+    <button class="sw-btn active" id="btn-shop" onclick="switchTo('shop')">
+      <span class="sw-icon">🏪</span>
+      <span class="sw-label">
+        <span class="sw-title">Shop Management</span>
+        <span class="sw-sub">Inventory · POS · Reports</span>
+      </span>
+    </button>
+    <button class="sw-btn" id="btn-salary" onclick="switchTo('salary')">
+      <span class="sw-icon">💼</span>
+      <span class="sw-label">
+        <span class="sw-title">Salary Management</span>
+        <span class="sw-sub">Employees · Advances · Ledger</span>
+      </span>
+    </button>
+  </div>
+
+  <!-- Right side -->
+  <div class="topbar-right">
+    <div class="meta" id="meta-text">
+      12 Slides · Simple Shop Management System
+    </div>
+    <a class="open-btn" id="open-tab-btn" href="ShopManagement_Presentation.html" target="_blank">
+      ↗ Full Tab
+    </a>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════ IFRAME -->
+<div class="frame-wrapper">
+  <div class="loader" id="loader">
+    <div class="spinner"></div>
+    <p>Loading presentation…</p>
+  </div>
+  <iframe
+    id="presentation-frame"
+    src="ShopManagement_Presentation.html"
+    title="Presentation Viewer"
+  ></iframe>
+</div>
+
+<script>
+  const files = {
+    shop:   { src: 'ShopManagement_Presentation.html',  meta: '12 Slides · Simple Shop Management System' },
+    salary: { src: 'SalaryManagement_Presentation.html', meta: '12 Slides · Employee Salary & Advance Management' }
+  };
+
+  let current = 'shop';
+  const frame  = document.getElementById('presentation-frame');
+  const loader = document.getElementById('loader');
+  const metaTxt = document.getElementById('meta-text');
+  const openBtn = document.getElementById('open-tab-btn');
+
+  function switchTo(key) {
+    if (key === current) return;
+    current = key;
+
+    // Update buttons
+    document.querySelectorAll('.sw-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('btn-' + key).classList.add('active');
+
+    // Show loader
+    loader.classList.remove('hidden');
+    frame.classList.add('loading');
+
+    // Update meta + open-tab link
+    metaTxt.textContent = files[key].meta;
+    openBtn.href = files[key].src;
+
+    // Load new src
+    frame.src = files[key].src;
+  }
+
+  // Hide loader when iframe is ready
+  frame.addEventListener('load', () => {
+    loader.classList.add('hidden');
+    frame.classList.remove('loading');
+  });
+</script>
+
+</body>
+</html>
